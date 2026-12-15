@@ -23,6 +23,7 @@ import { submitPropertyReportApi } from "../services/reportService";
 import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
 import ToastNotification from "../components/ToastNotification";
+import { saveRecentlyViewed } from "../utils/recentlyViewed";
 
 const TIME_SLOTS = [
   "09:00 AM - 10:00 AM",
@@ -40,8 +41,6 @@ const REPORT_REASONS = [
   { value: "UNAVAILABLE_PROPERTY", label: "Unavailable property" },
   { value: "OTHER", label: "Other issue" },
 ];
-
-const RECENTLY_VIEWED_KEY = "estatehub_recently_viewed";
 
 const getTodayInputValue = () => {
   const now = new Date();
@@ -92,28 +91,7 @@ function PropertyDetails() {
             : [prop.imageUrl];
         setActiveImage(gallery[0] || "");
 
-        // Save to Recently Viewed list (last 10, deduplicated, latest first)
-        try {
-          const raw = localStorage.getItem(RECENTLY_VIEWED_KEY);
-          const prev = raw ? JSON.parse(raw) : [];
-          const filtered = Array.isArray(prev)
-            ? prev.filter((item) => item.id !== prop.id)
-            : [];
-          const next = [
-            {
-              id: prop.id,
-              title: prop.title,
-              city: prop.city,
-              state: prop.state,
-              price: prop.price,
-              imageUrl: prop.imageUrl,
-            },
-            ...filtered,
-          ].slice(0, 10);
-          localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(next));
-        } catch {
-          // Ignore localStorage quota errors
-        }
+        saveRecentlyViewed(buyer?.uid, prop);
       } catch (err) {
         setError(
           err.response?.data?.message ||
@@ -125,7 +103,7 @@ function PropertyDetails() {
     };
 
     loadProperty();
-  }, [id]);
+  }, [id, buyer?.uid]);
 
   const requireBuyerAuth = () => {
     if (!user) {

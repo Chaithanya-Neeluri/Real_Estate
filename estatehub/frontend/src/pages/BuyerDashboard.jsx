@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Filter,
   RotateCcw,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -15,6 +14,7 @@ import SearchBar from "../components/SearchBar";
 import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
 import ToastNotification from "../components/ToastNotification";
+import { readRecentlyViewed } from "../utils/recentlyViewed";
 
 const PROPERTY_TYPES = [
   { value: "", label: "All Types" },
@@ -45,8 +45,6 @@ const SORT_OPTIONS = [
   { value: "price_desc", label: "Price: High to Low" },
 ];
 
-const RECENTLY_VIEWED_KEY = "estatehub_recently_viewed";
-
 function BuyerDashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -62,7 +60,6 @@ function BuyerDashboard() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [showFilters, setShowFilters] = useState(false);
   const [wishlistBusyId, setWishlistBusyId] = useState("");
   const [toast, setToast] = useState({ type: "", message: "" });
   const [recentlyViewed, setRecentlyViewed] = useState([]);
@@ -80,16 +77,8 @@ function BuyerDashboard() {
   const currentPage = Number(searchParams.get("page") || "1");
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(RECENTLY_VIEWED_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setRecentlyViewed(parsed.slice(0, 10));
-      }
-    } catch {
-      setRecentlyViewed([]);
-    }
-  }, []);
+    setRecentlyViewed(readRecentlyViewed(buyer?.uid));
+  }, [buyer?.uid]);
 
   // Debounce search text & city into URL query parameters
   useEffect(() => {
@@ -230,7 +219,7 @@ function BuyerDashboard() {
       />
 
       {/* Search & Filter Header Card */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div className="bg-white border border-slate-200 p-4 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-[#172554]">
@@ -269,19 +258,6 @@ function BuyerDashboard() {
               ))}
             </select>
 
-            <button
-              type="button"
-              onClick={() => setShowFilters((prev) => !prev)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium cursor-pointer ${
-                showFilters
-                  ? "bg-[#172554] text-white border-[#172554]"
-                  : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
-              }`}
-            >
-              <Filter className="w-4 h-4" />
-              Filters
-            </button>
-
             {hasActiveFilters && (
               <button
                 type="button"
@@ -296,8 +272,7 @@ function BuyerDashboard() {
         </div>
 
         {/* Expandable Filter Controls */}
-        {(showFilters || hasActiveFilters) && (
-          <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-1">
                 City / Locality
@@ -389,8 +364,7 @@ function BuyerDashboard() {
                 ))}
               </select>
             </div>
-          </div>
-        )}
+        </div>
       </div>
 
       {/* Results Area */}
