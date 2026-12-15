@@ -1,6 +1,14 @@
 const propertyService = require("../services/propertyService");
 
-const ALLOWED_TYPES = ["Apartment", "House", "Villa", "Plot"];
+const ALLOWED_TYPES = [
+  "Apartment",
+  "House",
+  "Independent House",
+  "Villa",
+  "Plot",
+  "Commercial Property",
+];
+const ALLOWED_LISTING_TYPES = ["Sale", "Rent"];
 const ALLOWED_AVAILABILITY = ["Available", "Sold", "Rented"];
 
 // Validate incoming property payload on the backend
@@ -8,15 +16,19 @@ const validatePropertyInput = (body) => {
   const {
     title,
     type,
+    listingType,
     description,
     city,
     state,
+    locality,
     address,
     price,
     area,
     bedrooms,
     bathrooms,
     imageUrl,
+    images,
+    amenities,
     status,
   } = body;
 
@@ -73,6 +85,31 @@ const validatePropertyInput = (body) => {
     };
   }
 
+  const resolvedListingType =
+    listingType && ALLOWED_LISTING_TYPES.includes(listingType)
+      ? listingType
+      : "Sale";
+
+  let normalizedImages = [trimmedImageUrl];
+  if (Array.isArray(images)) {
+    const validExtraImages = images
+      .map((url) => (typeof url === "string" ? url.trim() : ""))
+      .filter((url) => /^https?:\/\/.+/i.test(url) && url !== trimmedImageUrl);
+    normalizedImages = [trimmedImageUrl, ...validExtraImages];
+  }
+
+  let normalizedAmenities = [];
+  if (Array.isArray(amenities)) {
+    normalizedAmenities = amenities
+      .map((item) => (typeof item === "string" ? item.trim() : ""))
+      .filter(Boolean);
+  } else if (typeof amenities === "string" && amenities.trim()) {
+    normalizedAmenities = amenities
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
   const availabilityStatus =
     status && ALLOWED_AVAILABILITY.includes(status) ? status : "Available";
 
@@ -81,15 +118,19 @@ const validatePropertyInput = (body) => {
     data: {
       title: title.trim(),
       type,
+      listingType: resolvedListingType,
       description: description.trim(),
       city: city.trim(),
       state: state.trim(),
+      locality: typeof locality === "string" ? locality.trim() : "",
       address: address.trim(),
       price: numericPrice,
       area: numericArea,
       bedrooms: numericBedrooms,
       bathrooms: numericBathrooms,
       imageUrl: trimmedImageUrl,
+      images: normalizedImages,
+      amenities: normalizedAmenities,
       status: availabilityStatus,
     },
   };

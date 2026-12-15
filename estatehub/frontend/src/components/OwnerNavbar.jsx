@@ -51,6 +51,13 @@ function OwnerNavbar({ pageTitle, owner, onMenuClick }) {
                 >
                   View Customer Enquiries
                 </Link>
+                <Link
+                  to="/owner/inspections"
+                  onClick={() => setShowNotifications(false)}
+                  className="block px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-100"
+                >
+                  View Inspection Requests
+                </Link>
               </div>
             </div>
           )}

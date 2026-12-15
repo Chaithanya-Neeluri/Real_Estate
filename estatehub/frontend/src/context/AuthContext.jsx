@@ -8,41 +8,74 @@ import {
 } from "firebase/auth";
 import { auth } from "../config/firebase";
 import {
-  getOwnerProfileApi,
-  googleAuthOwnerApi,
-  registerOwnerApi,
+  getCurrentUserApi,
+  googleAuthUserApi,
+  registerUserApi,
 } from "../services/authService";
+import {
+  addToWishlistApi,
+  getWishlistApi,
+  removeFromWishlistApi,
+} from "../services/wishlistService";
 
 const AuthContext = createContext(null);
 const googleProvider = new GoogleAuthProvider();
 
 export function AuthProvider({ children }) {
-  const [owner, setOwner] = useState(null);
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
+  const [wishlistIds, setWishlistIds] = useState([]);
   const isAuthenticatingRef = useRef(false);
 
-  // Verify the logged-in Firebase user against the Express backend and check owner role
-  const syncOwnerProfile = async () => {
+  const loadWishlistForBuyer = async (profile) => {
+    if (profile?.role !== "buyer") {
+      setWishlistIds([]);
+      return;
+    }
     try {
-      const data = await getOwnerProfileApi();
-      if (data.success && data.owner?.role === "owner") {
-        setOwner(data.owner);
+      const data = await getWishlistApi();
+      const ids = (data.wishlist || []).map((item) => item.propertyId);
+      setWishlistIds(ids);
+    } catch {
+      setWishlistIds([]);
+    }
+  };
+
+  // Fetch the authenticated user's profile from /api/v1/auth/me
+  const syncUserProfile = async (expectedRole = null) => {
+    try {
+      const data = await getCurrentUserApi();
+      if (data.success && data.user) {
+        if (expectedRole && data.user.role !== expectedRole) {
+          await signOut(auth);
+          setUser(null);
+          setWishlistIds([]);
+          const roleLabel = expectedRole === "owner" ? "Owner" : "Buyer";
+          const actualLabel = data.user.role === "owner" ? "Owner" : "Buyer";
+          const msg = `This account is registered as a ${actualLabel}. Please select '${actualLabel}' or sign in with a ${roleLabel} account.`;
+          setAuthError(msg);
+          return null;
+        }
+
+        setUser(data.user);
         setAuthError("");
-        return data.owner;
+        await loadWishlistForBuyer(data.user);
+        return data.user;
       }
 
-      // Sign out if account does not have owner role
       await signOut(auth);
-      setOwner(null);
-      setAuthError("Access denied: This portal is restricted to property owners.");
+      setUser(null);
+      setWishlistIds([]);
+      setAuthError("Unable to verify user profile.");
       return null;
     } catch (error) {
       await signOut(auth);
-      setOwner(null);
+      setUser(null);
+      setWishlistIds([]);
       const message =
         error.response?.data?.message ||
-        "Unable to verify owner account. Please try again.";
+        "Unable to verify account. Please try again.";
       setAuthError(message);
       return null;
     }
@@ -50,15 +83,15 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      // Skip automatic sync while an explicit login/register/Google flow is running
       if (isAuthenticatingRef.current) {
         return;
       }
 
       if (firebaseUser) {
-        await syncOwnerProfile();
+        await syncUserProfile();
       } else {
-        setOwner(null);
+        setUser(null);
+        setWishlistIds([]);
       }
       setLoading(false);
     });
@@ -66,64 +99,76 @@ export function AuthProvider({ children }) {
     return () => unsubscribe();
   }, []);
 
-  // Register owner on backend, then sign in with Firebase Authentication
-  const registerOwner = async (formData) => {
+  // Register a buyer or owner account on backend, then sign in with Firebase Auth
+  const registerUser = async (formData, role = "buyer") => {
     setAuthError("");
     isAuthenticatingRef.current = true;
     try {
-      await registerOwnerApi(formData);
-      await signInWithEmailAndPassword(auth, formData.email.trim(), formData.password);
-      const verifiedOwner = await syncOwnerProfile();
-      if (!verifiedOwner) {
-        throw new Error("Registration succeeded, but owner verification failed.");
+      await registerUserApi({ ...formData, role });
+      await signInWithEmailAndPassword(
+        auth,
+        formData.email.trim(),
+        formData.password
+      );
+      const verifiedUser = await syncUserProfile(role);
+      if (!verifiedUser) {
+        throw new Error("Registration succeeded, but account verification failed.");
       }
-      return verifiedOwner;
+      return verifiedUser;
     } finally {
       isAuthenticatingRef.current = false;
       setLoading(false);
     }
   };
 
-  // Sign in with Firebase Auth and verify ID token + owner role on backend
-  const loginOwner = async (email, password) => {
+  // Sign in with email & password and verify expected role (if specified)
+  const loginUser = async (email, password, expectedRole = null) => {
     setAuthError("");
     isAuthenticatingRef.current = true;
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
-      const verifiedOwner = await syncOwnerProfile();
-      if (!verifiedOwner) {
-        throw new Error("Access denied: Owner account required.");
+      const verifiedUser = await syncUserProfile(expectedRole);
+      if (!verifiedUser) {
+        throw new Error(
+          expectedRole
+            ? `Access denied: ${expectedRole} account required.`
+            : "Account verification failed."
+        );
       }
-      return verifiedOwner;
+      return verifiedUser;
     } finally {
       isAuthenticatingRef.current = false;
       setLoading(false);
     }
   };
 
-  // Sign in or register with Google Popup and verify/create owner profile on backend
-  const loginWithGoogle = async () => {
+  // Sign in or register via Google Popup for the specified role ('buyer' or 'owner')
+  const loginWithGoogle = async (role = "owner") => {
     setAuthError("");
     isAuthenticatingRef.current = true;
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      const data = await googleAuthOwnerApi({
+      const data = await googleAuthUserApi({
         name: result.user.displayName || "",
+        role,
       });
 
-      if (data.success && data.owner?.role === "owner") {
-        setOwner(data.owner);
+      if (data.success && data.user?.role === role) {
+        setUser(data.user);
         setAuthError("");
-        return data.owner;
+        await loadWishlistForBuyer(data.user);
+        return data.user;
       }
 
       await signOut(auth);
-      setOwner(null);
-      throw new Error("Access denied: Owner account required.");
+      setUser(null);
+      setWishlistIds([]);
+      throw new Error(`Access denied: ${role} account required.`);
     } catch (error) {
       if (auth.currentUser && error.response?.status === 403) {
         await signOut(auth);
-        setOwner(null);
+        setUser(null);
+        setWishlistIds([]);
       }
       throw error;
     } finally {
@@ -132,24 +177,58 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Sign out from Firebase Auth and clear local state
-  const logoutOwner = async () => {
+  const logoutUser = async () => {
     await signOut(auth);
-    setOwner(null);
+    setUser(null);
+    setWishlistIds([]);
     setAuthError("");
   };
 
+  const toggleWishlist = async (propertyId) => {
+    if (!user || user.role !== "buyer") {
+      return { requiresAuth: true };
+    }
+
+    const isSaved = wishlistIds.includes(propertyId);
+    if (isSaved) {
+      await removeFromWishlistApi(propertyId);
+      setWishlistIds((prev) => prev.filter((id) => id !== propertyId));
+      return { saved: false };
+    }
+
+    await addToWishlistApi(propertyId);
+    setWishlistIds((prev) => [...prev, propertyId]);
+    return { saved: true };
+  };
+
+  const refreshWishlist = () => loadWishlistForBuyer(user);
+
+  const owner = user?.role === "owner" ? user : null;
+  const buyer = user?.role === "buyer" ? user : null;
+
   const value = {
+    user,
     owner,
-    setOwner,
+    buyer,
+    setUser,
+    setOwner: setUser,
     loading,
     authError,
     setAuthError,
-    registerOwner,
-    loginOwner,
+    wishlistIds,
+    wishlistCount: wishlistIds.length,
+    toggleWishlist,
+    refreshWishlist,
+    registerUser,
+    loginUser,
     loginWithGoogle,
-    logoutOwner,
-    refreshOwnerProfile: syncOwnerProfile,
+    logoutUser,
+    refreshUserProfile: () => syncUserProfile(),
+    // Backward-compatible aliases for existing Owner components
+    registerOwner: (formData) => registerUser(formData, "owner"),
+    loginOwner: (email, password) => loginUser(email, password, "owner"),
+    logoutOwner: logoutUser,
+    refreshOwnerProfile: () => syncUserProfile("owner"),
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -2,21 +2,33 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ImageIcon, Loader2 } from "lucide-react";
 
-const PROPERTY_TYPES = ["Apartment", "House", "Villa", "Plot"];
+const PROPERTY_TYPES = [
+  "Apartment",
+  "House",
+  "Independent House",
+  "Villa",
+  "Plot",
+  "Commercial Property",
+];
+const LISTING_TYPES = ["Sale", "Rent"];
 const AVAILABILITY_STATUSES = ["Available", "Sold", "Rented"];
 
 const initialValues = {
   title: "",
   type: "Apartment",
+  listingType: "Sale",
   description: "",
   city: "",
   state: "",
+  locality: "",
   address: "",
   price: "",
   area: "",
   bedrooms: "",
   bathrooms: "",
   imageUrl: "",
+  additionalImages: "",
+  amenities: "",
   status: "Available",
 };
 
@@ -35,15 +47,24 @@ function PropertyForm({
       setFormData({
         title: initialData.title || "",
         type: initialData.type || "Apartment",
+        listingType: initialData.listingType || "Sale",
         description: initialData.description || "",
         city: initialData.city || "",
         state: initialData.state || "",
+        locality: initialData.locality || "",
         address: initialData.address || "",
         price: initialData.price ?? "",
         area: initialData.area ?? "",
         bedrooms: initialData.bedrooms ?? "",
         bathrooms: initialData.bathrooms ?? "",
         imageUrl: initialData.imageUrl || "",
+        additionalImages:
+          Array.isArray(initialData.images) && initialData.images.length > 1
+            ? initialData.images.slice(1).join("\n")
+            : "",
+        amenities: Array.isArray(initialData.amenities)
+          ? initialData.amenities.join(", ")
+          : "",
         status: initialData.status || "Available",
       });
       setImageError(false);
@@ -105,6 +126,17 @@ function PropertyForm({
       newErrors.imageUrl = "Enter a valid image URL starting with http:// or https://.";
     }
 
+    const extraImageUrls = formData.additionalImages
+      .split(/[\n,]+/)
+      .map((url) => url.trim())
+      .filter(Boolean);
+    if (
+      extraImageUrls.some((url) => !/^https?:\/\/.+/i.test(url))
+    ) {
+      newErrors.additionalImages =
+        "Additional image URLs must start with http:// or https://.";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -113,12 +145,25 @@ function PropertyForm({
     e.preventDefault();
     if (!validate()) return;
 
+    const extraImageUrls = formData.additionalImages
+      .split(/[\n,]+/)
+      .map((url) => url.trim())
+      .filter(Boolean);
+    const amenities = formData.amenities
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    const propertyData = { ...formData };
+    delete propertyData.additionalImages;
+
     onSubmit({
-      ...formData,
+      ...propertyData,
       price: Number(formData.price),
       area: Number(formData.area),
       bedrooms: Number(formData.bedrooms),
       bathrooms: Number(formData.bathrooms),
+      amenities,
+      images: [formData.imageUrl.trim(), ...extraImageUrls],
     });
   };
 
@@ -140,7 +185,7 @@ function PropertyForm({
       <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
         <h3 className="text-base font-semibold text-[#172554]">Basic Information</h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label htmlFor="title" className="block text-sm font-medium text-slate-700 mb-1">
               Property Title *
@@ -155,6 +200,25 @@ function PropertyForm({
               className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
             {errors.title && <p className="text-xs text-[#DC2626] mt-1">{errors.title}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="listingType" className="block text-sm font-medium text-slate-700 mb-1">
+              Listing Type *
+            </label>
+            <select
+              id="listingType"
+              name="listingType"
+              value={formData.listingType}
+              onChange={handleChange}
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+            >
+              {LISTING_TYPES.map((listingType) => (
+                <option key={listingType} value={listingType}>
+                  For {listingType}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
@@ -201,7 +265,7 @@ function PropertyForm({
       <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
         <h3 className="text-base font-semibold text-[#172554]">Location Details</h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label htmlFor="city" className="block text-sm font-medium text-slate-700 mb-1">
               City *
@@ -216,6 +280,21 @@ function PropertyForm({
               className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
             {errors.city && <p className="text-xs text-[#DC2626] mt-1">{errors.city}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="locality" className="block text-sm font-medium text-slate-700 mb-1">
+              Locality
+            </label>
+            <input
+              id="locality"
+              name="locality"
+              type="text"
+              value={formData.locality}
+              onChange={handleChange}
+              placeholder="e.g., Whitefield"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+            />
           </div>
 
           <div>
@@ -249,6 +328,24 @@ function PropertyForm({
             className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
           />
           {errors.address && <p className="text-xs text-[#DC2626] mt-1">{errors.address}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="amenities" className="block text-sm font-medium text-slate-700 mb-1">
+            Amenities
+          </label>
+          <input
+            id="amenities"
+            name="amenities"
+            type="text"
+            value={formData.amenities}
+            onChange={handleChange}
+            placeholder="Parking, Lift, Power Backup"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          />
+          <p className="text-xs text-slate-500 mt-1">
+            Separate multiple amenities with commas.
+          </p>
         </div>
       </div>
 
@@ -371,6 +468,29 @@ function PropertyForm({
           />
           {errors.imageUrl && (
             <p className="text-xs text-[#DC2626] mt-1">{errors.imageUrl}</p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="additionalImages"
+            className="block text-sm font-medium text-slate-700 mb-1"
+          >
+            Additional Image URLs
+          </label>
+          <textarea
+            id="additionalImages"
+            name="additionalImages"
+            rows={3}
+            value={formData.additionalImages}
+            onChange={handleChange}
+            placeholder="Enter one image URL per line"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          />
+          {errors.additionalImages && (
+            <p className="text-xs text-[#DC2626] mt-1">
+              {errors.additionalImages}
+            </p>
           )}
         </div>
 

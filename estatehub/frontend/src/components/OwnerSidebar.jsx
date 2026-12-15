@@ -5,6 +5,7 @@ import {
   Home,
   PlusCircle,
   MessageSquare,
+  CalendarCheck,
   User,
   LogOut,
   X,
@@ -15,6 +16,12 @@ const navItems = [
   { to: "/owner/properties", label: "My Properties", icon: Home, end: true },
   { to: "/owner/properties/add", label: "Add Property", icon: PlusCircle, end: true },
   { to: "/owner/enquiries", label: "My Enquiries", icon: MessageSquare, end: true },
+  {
+    to: "/owner/inspections",
+    label: "Inspection Requests",
+    icon: CalendarCheck,
+    end: true,
+  },
   { to: "/owner/profile", label: "Profile", icon: User, end: true },
 ];
 

@@ -32,3 +32,19 @@ export const reviewPropertyApi = async (
   );
   return response.data;
 };
+
+export const getAdminReportsApi = async (token) => {
+  const response = await adminApi.get("/admin/reports", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return response.data;
+};
+
+export const updateAdminReportStatusApi = async (token, reportId, status) => {
+  const response = await adminApi.put(
+    `/admin/reports/${reportId}/status`,
+    { status },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  return response.data;
+};

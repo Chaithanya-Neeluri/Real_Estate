@@ -10,6 +10,7 @@ const getPageTitle = (pathname) => {
   if (pathname === "/owner/properties/add") return "Add Property";
   if (pathname.startsWith("/owner/properties/edit/")) return "Edit Property";
   if (pathname === "/owner/enquiries") return "My Enquiries";
+  if (pathname === "/owner/inspections") return "Inspection Requests";
   if (pathname === "/owner/profile") return "Owner Profile";
   return "Owner Portal";
 };

@@ -2,23 +2,24 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LoadingSpinner from "./LoadingSpinner";
 
-// Protects owner routes by checking authentication state and owner role
-function ProtectedRoute() {
-  const { owner, loading } = useAuth();
+// Protects routes by checking authentication state and required role ('owner' or 'buyer')
+function ProtectedRoute({ allowedRole = "owner" }) {
+  const { user, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return <LoadingSpinner fullScreen message="Verifying owner session..." />;
+    return <LoadingSpinner fullScreen message="Verifying your session..." />;
   }
 
-  // Redirect unauthenticated users to login while preserving intended destination
-  if (!owner) {
-    return <Navigate to="/owner/login" state={{ from: location }} replace />;
+  const loginPath = allowedRole === "buyer" ? "/login" : "/owner/login";
+
+  if (!user) {
+    return <Navigate to={loginPath} state={{ from: location }} replace />;
   }
 
-  // Block users without the owner role
-  if (owner.role !== "owner") {
-    return <Navigate to="/owner/login" replace />;
+  if (user.role !== allowedRole) {
+    const fallback = user.role === "owner" ? "/owner/dashboard" : "/";
+    return <Navigate to={fallback} replace />;
   }
 
   return <Outlet />;

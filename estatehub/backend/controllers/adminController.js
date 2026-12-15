@@ -144,4 +144,78 @@ const reviewProperty = async (req, res) => {
   }
 };
 
-module.exports = { adminLogin, getAllProperties, reviewProperty };
+// GET /api/admin/reports - Fetch buyer-submitted property reports
+const getPropertyReports = async (req, res) => {
+  try {
+    const snapshot = await db.collection("propertyReports").get();
+    const reports = [];
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      reports.push({
+        id: doc.id,
+        ...data,
+        createdAt: toIsoString(data.createdAt),
+      });
+    });
+
+    reports.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+    return res.status(200).json({
+      success: true,
+      reports,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch property reports.",
+      error: error.message,
+    });
+  }
+};
+
+// PUT /api/admin/reports/:id/status - Update report review status
+const updateReportStatus = async (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!["PENDING", "REVIEWED", "DISMISSED"].includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "status must be 'PENDING', 'REVIEWED', or 'DISMISSED'.",
+      });
+    }
+
+    const reportRef = db.collection("propertyReports").doc(req.params.id);
+    const reportDoc = await reportRef.get();
+
+    if (!reportDoc.exists) {
+      return res.status(404).json({
+        success: false,
+        message: "Report not found.",
+      });
+    }
+
+    await reportRef.update({
+      status,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: `Report marked as ${status}.`,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update report status.",
+      error: error.message,
+    });
+  }
+};
+
+module.exports = {
+  adminLogin,
+  getAllProperties,
+  reviewProperty,
+  getPropertyReports,
+  updateReportStatus,
+};

@@ -25,15 +25,16 @@ const getOwnerProfile = async (req, res) => {
   }
 };
 
-// Fetch dashboard statistics, recent properties, and recent enquiries from Firestore
+// Fetch dashboard statistics, recent properties, enquiries, and pending inspections from Firestore
 const getOwnerDashboard = async (req, res) => {
   try {
     const ownerId = req.owner.uid;
 
-    // Fetch all properties and enquiries belonging to this owner
-    const [propertiesSnapshot, enquiriesSnapshot] = await Promise.all([
+    // Fetch all properties, enquiries, and inspection requests belonging to this owner
+    const [propertiesSnapshot, enquiriesSnapshot, inspectionsSnapshot] = await Promise.all([
       db.collection("properties").where("ownerId", "==", ownerId).get(),
       db.collection("enquiries").where("ownerId", "==", ownerId).get(),
+      db.collection("inspectionRequests").where("sellerId", "==", ownerId).get(),
     ]);
 
     const properties = [];
@@ -83,6 +84,11 @@ const getOwnerDashboard = async (req, res) => {
     // Sort newest enquiries first
     enquiries.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
+    let pendingInspections = 0;
+    inspectionsSnapshot.forEach((doc) => {
+      if (doc.data().status === "PENDING") pendingInspections += 1;
+    });
+
     return res.status(200).json({
       success: true,
       stats: {
@@ -92,6 +98,8 @@ const getOwnerDashboard = async (req, res) => {
         rejectedProperties,
         totalEnquiries: enquiries.length,
         newEnquiries,
+        totalInspections: inspectionsSnapshot.size,
+        pendingInspections,
       },
       recentProperties: properties.slice(0, 5),
       recentEnquiries: enquiries.slice(0, 5),
