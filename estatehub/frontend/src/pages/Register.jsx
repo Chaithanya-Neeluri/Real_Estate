@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Building2, Eye, EyeOff, Home, Loader2, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ToastNotification from "../components/ToastNotification";
-import GoogleSignInButton from "../components/GoogleSignInButton";
 
 function Register({ defaultRole = "buyer" }) {
   const navigate = useNavigate();
@@ -12,7 +11,6 @@ function Register({ defaultRole = "buyer" }) {
     user,
     loading: authLoading,
     registerUser,
-    loginWithGoogle,
   } = useAuth();
 
   const [role, setRole] = useState(defaultRole);
@@ -25,7 +23,6 @@ function Register({ defaultRole = "buyer" }) {
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [toast, setToast] = useState({ type: "", message: "" });
 
@@ -98,26 +95,6 @@ function Register({ defaultRole = "buyer" }) {
       setToast({ type: "error", message });
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const handleGoogleRegister = async () => {
-    setGoogleLoading(true);
-    try {
-      const created = await loginWithGoogle(role);
-      navigate(getDestination(created?.role || role), { replace: true });
-    } catch (error) {
-      if (error?.code !== "auth/popup-closed-by-user") {
-        const message =
-          error?.code === "auth/operation-not-allowed"
-            ? "Google Sign-In is not enabled in Firebase Console yet."
-            : error.response?.data?.message ||
-              error.message ||
-              "Google sign-up failed.";
-        setToast({ type: "error", message });
-      }
-    } finally {
-      setGoogleLoading(false);
     }
   };
 
@@ -273,7 +250,7 @@ function Register({ defaultRole = "buyer" }) {
 
           <button
             type="submit"
-            disabled={submitting || googleLoading}
+            disabled={submitting}
             className="w-full py-2.5 px-4 rounded-lg bg-[#172554] text-white text-sm font-semibold hover:bg-[#1e3a8a] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -282,18 +259,6 @@ function Register({ defaultRole = "buyer" }) {
               : `Register as ${role === "buyer" ? "Buyer" : "Owner"}`}
           </button>
         </form>
-
-        <div className="my-5 flex items-center gap-3">
-          <div className="flex-1 h-px bg-slate-200" />
-          <span className="text-xs font-medium uppercase text-slate-400">or</span>
-          <div className="flex-1 h-px bg-slate-200" />
-        </div>
-
-        <GoogleSignInButton
-          onClick={handleGoogleRegister}
-          loading={googleLoading}
-          label={`Sign up with Google (${role === "buyer" ? "Buyer" : "Owner"})`}
-        />
 
         <p className="text-sm text-center text-slate-600 mt-6">
           Already have an account?{" "}

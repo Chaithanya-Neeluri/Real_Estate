@@ -1,15 +1,12 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
-  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
-  signInWithPopup,
   signOut,
 } from "firebase/auth";
 import { auth } from "../config/firebase";
 import {
   getCurrentUserApi,
-  googleAuthUserApi,
   registerUserApi,
 } from "../services/authService";
 import {
@@ -19,7 +16,6 @@ import {
 } from "../services/wishlistService";
 
 const AuthContext = createContext(null);
-const googleProvider = new GoogleAuthProvider();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -142,41 +138,6 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Sign in or register via Google Popup for the specified role ('buyer' or 'owner')
-  const loginWithGoogle = async (role = "owner") => {
-    setAuthError("");
-    isAuthenticatingRef.current = true;
-    try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const data = await googleAuthUserApi({
-        name: result.user.displayName || "",
-        role,
-      });
-
-      if (data.success && data.user?.role === role) {
-        setUser(data.user);
-        setAuthError("");
-        await loadWishlistForBuyer(data.user);
-        return data.user;
-      }
-
-      await signOut(auth);
-      setUser(null);
-      setWishlistIds([]);
-      throw new Error(`Access denied: ${role} account required.`);
-    } catch (error) {
-      if (auth.currentUser && error.response?.status === 403) {
-        await signOut(auth);
-        setUser(null);
-        setWishlistIds([]);
-      }
-      throw error;
-    } finally {
-      isAuthenticatingRef.current = false;
-      setLoading(false);
-    }
-  };
-
   const logoutUser = async () => {
     await signOut(auth);
     setUser(null);
@@ -221,7 +182,6 @@ export function AuthProvider({ children }) {
     refreshWishlist,
     registerUser,
     loginUser,
-    loginWithGoogle,
     logoutUser,
     refreshUserProfile: () => syncUserProfile(),
     // Backward-compatible aliases for existing Owner components

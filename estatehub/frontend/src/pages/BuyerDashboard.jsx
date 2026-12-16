@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  RotateCcw,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { getBuyerPropertiesApi } from "../services/buyerService";
@@ -15,29 +14,6 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
 import ToastNotification from "../components/ToastNotification";
 import { readRecentlyViewed } from "../utils/recentlyViewed";
-
-const PROPERTY_TYPES = [
-  { value: "", label: "All Types" },
-  { value: "Apartment", label: "Apartment" },
-  { value: "Independent House", label: "Independent House" },
-  { value: "Villa", label: "Villa" },
-  { value: "Plot", label: "Plot" },
-  { value: "Commercial Property", label: "Commercial Property" },
-];
-
-const LISTING_TYPES = [
-  { value: "", label: "Buy & Rent" },
-  { value: "SALE", label: "For Sale" },
-  { value: "RENT", label: "For Rent" },
-];
-
-const BEDROOM_OPTIONS = [
-  { value: "", label: "Any Bedrooms" },
-  { value: "1", label: "1 BHK" },
-  { value: "2", label: "2 BHK" },
-  { value: "3", label: "3 BHK" },
-  { value: "4+", label: "4+ BHK" },
-];
 
 const SORT_OPTIONS = [
   { value: "newest", label: "Newest First" },
@@ -66,13 +42,7 @@ function BuyerDashboard() {
 
   // Controlled search input synced with URL query parameter
   const [searchInput, setSearchInput] = useState(searchParams.get("search") || "");
-  const [cityInput, setCityInput] = useState(searchParams.get("city") || "");
 
-  const currentType = searchParams.get("type") || "";
-  const currentListingType = searchParams.get("listingType") || "";
-  const currentMinPrice = searchParams.get("minPrice") || "";
-  const currentMaxPrice = searchParams.get("maxPrice") || "";
-  const currentBedrooms = searchParams.get("bedrooms") || "";
   const currentSort = searchParams.get("sort") || "newest";
   const currentPage = Number(searchParams.get("page") || "1");
 
@@ -80,26 +50,22 @@ function BuyerDashboard() {
     setRecentlyViewed(readRecentlyViewed(buyer?.uid));
   }, [buyer?.uid]);
 
-  // Debounce search text & city into URL query parameters
+  // Debounce search text into the URL query parameter
   useEffect(() => {
     const timer = setTimeout(() => {
       const next = new URLSearchParams(searchParams);
       if (searchInput.trim()) next.set("search", searchInput.trim());
       else next.delete("search");
 
-      if (cityInput.trim()) next.set("city", cityInput.trim());
-      else next.delete("city");
-
       const currentSearch = searchParams.get("search") || "";
-      const currentCity = searchParams.get("city") || "";
-      if (searchInput.trim() !== currentSearch || cityInput.trim() !== currentCity) {
+      if (searchInput.trim() !== currentSearch) {
         next.set("page", "1");
         setSearchParams(next, { replace: true });
       }
     }, 350);
 
     return () => clearTimeout(timer);
-  }, [searchInput, cityInput]);
+  }, [searchInput, searchParams, setSearchParams]);
 
   useEffect(() => {
     const fetchProperties = async () => {
@@ -112,14 +78,7 @@ function BuyerDashboard() {
           sort: currentSort,
         };
         const searchVal = searchParams.get("search");
-        const cityVal = searchParams.get("city");
         if (searchVal) params.search = searchVal;
-        if (cityVal) params.city = cityVal;
-        if (currentType) params.type = currentType;
-        if (currentListingType) params.listingType = currentListingType;
-        if (currentMinPrice) params.minPrice = currentMinPrice;
-        if (currentMaxPrice) params.maxPrice = currentMaxPrice;
-        if (currentBedrooms) params.bedrooms = currentBedrooms;
 
         const data = await getBuyerPropertiesApi(params);
         setProperties(data.properties || []);
@@ -138,7 +97,7 @@ function BuyerDashboard() {
     fetchProperties();
   }, [searchParams]);
 
-  const updateFilterParam = (key, value) => {
+  const updateQueryParam = (key, value) => {
     const next = new URLSearchParams(searchParams);
     if (value !== "" && value !== null && value !== undefined) {
       next.set(key, String(value));
@@ -150,23 +109,6 @@ function BuyerDashboard() {
     }
     setSearchParams(next);
   };
-
-  const handleClearFilters = () => {
-    setSearchInput("");
-    setCityInput("");
-    setSearchParams(new URLSearchParams());
-  };
-
-  const hasActiveFilters = Boolean(
-    searchParams.get("search") ||
-      searchParams.get("city") ||
-      currentType ||
-      currentListingType ||
-      currentMinPrice ||
-      currentMaxPrice ||
-      currentBedrooms ||
-      currentSort !== "newest"
-  );
 
   const handleWishlistToggle = async (propertyId) => {
     if (owner) {
@@ -218,7 +160,7 @@ function BuyerDashboard() {
         onClose={() => setToast({ type: "", message: "" })}
       />
 
-      {/* Search & Filter Header Card */}
+      {/* Search and sort */}
       <div className="bg-white border border-slate-200 p-4 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
@@ -234,7 +176,7 @@ function BuyerDashboard() {
           </span>
         </div>
 
-        {/* Search + Sort + Filter Toggle Row */}
+        {/* Search and sort controls */}
         <div className="flex flex-col md:flex-row gap-3">
           <div className="flex-1">
             <SearchBar
@@ -244,10 +186,10 @@ function BuyerDashboard() {
             />
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <div className="flex items-center">
             <select
               value={currentSort}
-              onChange={(e) => updateFilterParam("sort", e.target.value)}
+              onChange={(e) => updateQueryParam("sort", e.target.value)}
               aria-label="Sort properties"
               className="px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             >
@@ -257,113 +199,7 @@ function BuyerDashboard() {
                 </option>
               ))}
             </select>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={handleClearFilters}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-red-200 text-sm font-medium text-[#DC2626] hover:bg-red-50 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" />
-                Clear
-              </button>
-            )}
           </div>
-        </div>
-
-        {/* Expandable Filter Controls */}
-        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">
-                City / Locality
-              </label>
-              <input
-                type="text"
-                value={cityInput}
-                onChange={(e) => setCityInput(e.target.value)}
-                placeholder="e.g., Bangalore"
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">
-                Property Type
-              </label>
-              <select
-                value={currentType}
-                onChange={(e) => updateFilterParam("type", e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-              >
-                {PROPERTY_TYPES.map((opt) => (
-                  <option key={opt.label} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">
-                Listing Type
-              </label>
-              <select
-                value={currentListingType}
-                onChange={(e) => updateFilterParam("listingType", e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-              >
-                {LISTING_TYPES.map((opt) => (
-                  <option key={opt.label} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">
-                Min Price (INR)
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={currentMinPrice}
-                onChange={(e) => updateFilterParam("minPrice", e.target.value)}
-                placeholder="e.g., 2000000"
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">
-                Max Price (INR)
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={currentMaxPrice}
-                onChange={(e) => updateFilterParam("maxPrice", e.target.value)}
-                placeholder="e.g., 8000000"
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">
-                Bedrooms
-              </label>
-              <select
-                value={currentBedrooms}
-                onChange={(e) => updateFilterParam("bedrooms", e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-              >
-                {BEDROOM_OPTIONS.map((opt) => (
-                  <option key={opt.label} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
         </div>
       </div>
 
@@ -375,16 +211,12 @@ function BuyerDashboard() {
           icon={Building2}
           title="Could not load properties"
           description={error}
-          actionLabel="Clear Filters"
-          onAction={handleClearFilters}
         />
       ) : properties.length === 0 ? (
         <EmptyState
           icon={Building2}
           title="No matching properties found"
-          description="Try adjusting your search keywords, price range, or property filters."
-          actionLabel={hasActiveFilters ? "Clear Filters" : undefined}
-          onAction={hasActiveFilters ? handleClearFilters : undefined}
+          description="Try a different search term or sort option."
         />
       ) : (
         <>
@@ -406,7 +238,7 @@ function BuyerDashboard() {
               <button
                 type="button"
                 disabled={pagination.page <= 1}
-                onClick={() => updateFilterParam("page", pagination.page - 1)}
+                onClick={() => updateQueryParam("page", pagination.page - 1)}
                 className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -418,7 +250,7 @@ function BuyerDashboard() {
               <button
                 type="button"
                 disabled={pagination.page >= pagination.totalPages}
-                onClick={() => updateFilterParam("page", pagination.page + 1)}
+                onClick={() => updateQueryParam("page", pagination.page + 1)}
                 className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
               >
                 Next

@@ -12,21 +12,9 @@ export const getOwnerProfileApi = async () => {
   return response.data;
 };
 
-// Sign in or register an owner with a Google Firebase ID token
-export const googleAuthOwnerApi = async (payload = {}) => {
-  const response = await api.post("/owners/google-auth", payload);
-  return response.data;
-};
-
 // Unified role-aware registration (supports 'buyer' or 'owner')
 export const registerUserApi = async (registrationData) => {
   const response = await api.post("/v1/auth/register", registrationData);
-  return response.data;
-};
-
-// Unified role-aware Google Auth (supports 'buyer' or 'owner')
-export const googleAuthUserApi = async (payload = {}) => {
-  const response = await api.post("/v1/auth/google-auth", payload);
   return response.data;
 };
 

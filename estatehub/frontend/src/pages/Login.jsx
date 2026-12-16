@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Building2, Eye, EyeOff, Home, Loader2, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ToastNotification from "../components/ToastNotification";
-import GoogleSignInButton from "../components/GoogleSignInButton";
 
 function Login({ defaultRole = "buyer" }) {
   const navigate = useNavigate();
@@ -14,7 +13,6 @@ function Login({ defaultRole = "buyer" }) {
     authError,
     setAuthError,
     loginUser,
-    loginWithGoogle,
   } = useAuth();
 
   const [role, setRole] = useState(defaultRole);
@@ -22,7 +20,6 @@ function Login({ defaultRole = "buyer" }) {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [toast, setToast] = useState({ type: "", message: "" });
 
@@ -70,24 +67,9 @@ function Login({ defaultRole = "buyer" }) {
       return "Too many failed attempts. Please try again later.";
     }
     if (code === "auth/operation-not-allowed") {
-      return "Google Sign-In is not enabled in Firebase Console yet.";
+      return "Email and password sign-in is not enabled in Firebase Console.";
     }
     return error?.response?.data?.message || error?.message || "Login failed.";
-  };
-
-  const handleGoogleLogin = async () => {
-    setGoogleLoading(true);
-    setAuthError("");
-    try {
-      const signedInUser = await loginWithGoogle(role);
-      navigate(getDestination(signedInRole(signedInUser)), { replace: true });
-    } catch (error) {
-      if (error?.code !== "auth/popup-closed-by-user") {
-        setToast({ type: "error", message: getFriendlyAuthError(error) });
-      }
-    } finally {
-      setGoogleLoading(false);
-    }
   };
 
   const signedInRole = (signedInUser) => signedInUser?.role || role;
@@ -214,7 +196,7 @@ function Login({ defaultRole = "buyer" }) {
 
           <button
             type="submit"
-            disabled={submitting || googleLoading}
+            disabled={submitting}
             className="w-full py-2.5 px-4 rounded-lg bg-[#172554] text-white text-sm font-semibold hover:bg-[#1e3a8a] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -223,18 +205,6 @@ function Login({ defaultRole = "buyer" }) {
               : `Sign In as ${role === "buyer" ? "Buyer" : "Owner"}`}
           </button>
         </form>
-
-        <div className="my-5 flex items-center gap-3">
-          <div className="flex-1 h-px bg-slate-200" />
-          <span className="text-xs font-medium uppercase text-slate-400">or</span>
-          <div className="flex-1 h-px bg-slate-200" />
-        </div>
-
-        <GoogleSignInButton
-          onClick={handleGoogleLogin}
-          loading={googleLoading}
-          label={`Sign in with Google (${role === "buyer" ? "Buyer" : "Owner"})`}
-        />
 
         <p className="text-sm text-center text-slate-600 mt-6">
           New to EstateHub?{" "}
