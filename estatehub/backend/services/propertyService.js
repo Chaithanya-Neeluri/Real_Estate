@@ -32,28 +32,6 @@ const formatPropertyDoc = (doc) => {
   };
 };
 
-// Normalize property type query values (supports both UI labels and uppercase enums)
-const normalizePropertyType = (value) => {
-  if (!value) return "";
-  const normalized = value.trim().toLowerCase().replace(/[\s_-]+/g, "");
-  if (normalized === "apartment") return "apartment";
-  if (normalized === "house" || normalized === "independenthouse") return "house";
-  if (normalized === "villa") return "villa";
-  if (normalized === "plot") return "plot";
-  if (normalized === "commercial" || normalized === "commercialproperty") {
-    return "commercial";
-  }
-  return normalized;
-};
-
-const normalizeListingType = (value) => {
-  if (!value) return "";
-  const normalized = value.trim().toLowerCase();
-  if (normalized === "sale" || normalized === "buy") return "sale";
-  if (normalized === "rent") return "rent";
-  return normalized;
-};
-
 const isPropertyPubliclyAvailable = (property) => {
   if (!property) return false;
   if (property.isDeleted || property.isArchived) return false;
@@ -122,15 +100,9 @@ const deletePropertyById = async (propertyId) => {
   await propertiesCollection.doc(propertyId).delete();
 };
 
-// Filter, sort, and paginate approved & available properties for Buyers
+// Search, sort, and paginate approved & available properties for Buyers
 const searchPublicProperties = async ({
   search = "",
-  city = "",
-  type = "",
-  listingType = "",
-  minPrice = null,
-  maxPrice = null,
-  bedrooms = null,
   sort = "newest",
   page = 1,
   limit = 12,
@@ -149,63 +121,21 @@ const searchPublicProperties = async ({
   });
 
   const searchLower = search.trim().toLowerCase();
-  const cityLower = city.trim().toLowerCase();
-  const normalizedType = normalizePropertyType(type);
-  const normalizedListing = normalizeListingType(listingType);
-
   const filtered = allAvailable.filter((property) => {
-    if (searchLower) {
-      const haystack = [
-        property.title,
-        property.city,
-        property.state,
-        property.locality,
-        property.address,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
+    if (!searchLower) return true;
 
-      if (!haystack.includes(searchLower)) return false;
-    }
+    const haystack = [
+      property.title,
+      property.city,
+      property.state,
+      property.locality,
+      property.address,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
 
-    if (cityLower) {
-      const locationText = [property.city, property.locality, property.address]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!locationText.includes(cityLower)) return false;
-    }
-
-    if (normalizedType) {
-      if (normalizePropertyType(property.type) !== normalizedType) {
-        return false;
-      }
-    }
-
-    if (normalizedListing) {
-      if (normalizeListingType(property.listingType) !== normalizedListing) {
-        return false;
-      }
-    }
-
-    if (minPrice !== null && Number(property.price) < minPrice) {
-      return false;
-    }
-
-    if (maxPrice !== null && Number(property.price) > maxPrice) {
-      return false;
-    }
-
-    if (bedrooms !== null) {
-      if (bedrooms === "4+") {
-        if (Number(property.bedrooms) < 4) return false;
-      } else if (Number(property.bedrooms) !== Number(bedrooms)) {
-        return false;
-      }
-    }
-
-    return true;
+    return haystack.includes(searchLower);
   });
 
   // Allowlisted sorting
@@ -273,6 +203,4 @@ module.exports = {
   searchPublicProperties,
   getPublicPropertyDetails,
   isPropertyPubliclyAvailable,
-  normalizePropertyType,
-  normalizeListingType,
 };

@@ -139,96 +139,11 @@ const registerWithRole = async (req, res, forcedRole = null) => {
   }
 };
 
-// Shared Google Sign-In / Sign-Up helper supporting both 'owner' and 'buyer' roles
-const googleAuthWithRole = async (req, res, forcedRole = null) => {
-  try {
-    const requestedRole = forcedRole || (req.body?.role || "buyer").trim().toLowerCase();
-
-    if (!ALLOWED_SIGNUP_ROLES.includes(requestedRole)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid role. Account role must be 'buyer' or 'owner'.",
-      });
-    }
-
-    const { uid, email, name: tokenName } = req.user;
-    const userRef = db.collection("users").doc(uid);
-    const userDoc = await userRef.get();
-
-    if (userDoc.exists) {
-      const existingUser = userDoc.data();
-
-      if (existingUser.role !== requestedRole) {
-        const expectedLabel =
-          requestedRole === "owner" ? "Owner" : "Buyer";
-        return res.status(403).json({
-          success: false,
-          message: `Access denied: This account is registered as '${existingUser.role}'. ${expectedLabel} privileges required.`,
-        });
-      }
-
-      const safeUser = {
-        uid: userDoc.id,
-        ...existingUser,
-      };
-
-      return res.status(200).json({
-        success: true,
-        message: "Signed in with Google successfully.",
-        user: safeUser,
-        ...(existingUser.role === "owner" ? { owner: safeUser } : {}),
-      });
-    }
-
-    const fallbackName = requestedRole === "owner" ? "Owner" : "Buyer";
-    const displayName = (tokenName || req.body?.name || fallbackName).trim();
-    const userProfile = {
-      uid,
-      name: displayName,
-      email: (email || "").toLowerCase(),
-      phone: "",
-      role: requestedRole,
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-    };
-
-    await userRef.set(userProfile);
-
-    const safeUser = {
-      uid,
-      name: displayName,
-      email: userProfile.email,
-      phone: "",
-      role: requestedRole,
-    };
-
-    const roleLabel = requestedRole === "owner" ? "Owner" : "Buyer";
-    return res.status(201).json({
-      success: true,
-      message: `${roleLabel} account created with Google.`,
-      user: safeUser,
-      ...(requestedRole === "owner" ? { owner: safeUser } : {}),
-    });
-  } catch (error) {
-    console.error("googleAuthWithRole error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to authenticate with Google.",
-      error: error.message,
-    });
-  }
-};
-
 // Register a new property owner account (used by /api/owners/register)
 const registerOwner = (req, res) => registerWithRole(req, res, "owner");
 
-// Sign in or register an owner with Google (used by /api/owners/google-auth)
-const googleAuthOwner = (req, res) => googleAuthWithRole(req, res, "owner");
-
 // Unified registration endpoint for Buyer or Owner (/api/v1/auth/register)
 const registerUser = (req, res) => registerWithRole(req, res, null);
-
-// Unified Google auth endpoint for Buyer or Owner (/api/v1/auth/google-auth)
-const googleAuthUser = (req, res) => googleAuthWithRole(req, res, null);
 
 // GET /api/v1/auth/me - Fetch authenticated user's profile regardless of role
 const getCurrentUser = async (req, res) => {
@@ -264,9 +179,7 @@ const getCurrentUser = async (req, res) => {
 
 module.exports = {
   registerOwner,
-  googleAuthOwner,
   registerUser,
-  googleAuthUser,
   getCurrentUser,
   validateRegistrationFields,
 };

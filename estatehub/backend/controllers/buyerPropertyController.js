@@ -1,95 +1,15 @@
 const propertyService = require("../services/propertyService");
 
-const ALLOWED_TYPES = new Set([
-  "apartment",
-  "house",
-  "independenthouse",
-  "villa",
-  "plot",
-  "commercial",
-  "commercialproperty",
-]);
-const ALLOWED_LISTING_TYPES = new Set(["sale", "rent"]);
 const ALLOWED_SORTS = new Set(["newest", "price_asc", "price_desc"]);
 
-// Validate and normalize query parameters for property search & filtering
+// Validate and normalize query parameters for search, sort, and pagination
 const parsePropertyQuery = (query) => {
   const {
     search = "",
-    city = "",
-    type = "",
-    listingType = "",
-    minPrice,
-    maxPrice,
-    bedrooms,
     sort = "newest",
     page = "1",
     limit = "12",
   } = query;
-
-  if (type) {
-    const normalizedType = type.trim().toLowerCase().replace(/[\s_-]+/g, "");
-    if (!ALLOWED_TYPES.has(normalizedType)) {
-      return {
-        valid: false,
-        message:
-          "Invalid property type filter. Allowed: Apartment, Independent House, Villa, Plot, Commercial Property.",
-      };
-    }
-  }
-
-  if (listingType) {
-    const normalizedListing = listingType.trim().toLowerCase();
-    if (!ALLOWED_LISTING_TYPES.has(normalizedListing)) {
-      return {
-        valid: false,
-        message: "Invalid listingType filter. Allowed: SALE, RENT.",
-      };
-    }
-  }
-
-  let parsedMinPrice = null;
-  if (minPrice !== undefined && minPrice !== "") {
-    parsedMinPrice = Number(minPrice);
-    if (!Number.isFinite(parsedMinPrice) || parsedMinPrice < 0) {
-      return { valid: false, message: "minPrice must be a non-negative number." };
-    }
-  }
-
-  let parsedMaxPrice = null;
-  if (maxPrice !== undefined && maxPrice !== "") {
-    parsedMaxPrice = Number(maxPrice);
-    if (!Number.isFinite(parsedMaxPrice) || parsedMaxPrice < 0) {
-      return { valid: false, message: "maxPrice must be a non-negative number." };
-    }
-  }
-
-  if (
-    parsedMinPrice !== null &&
-    parsedMaxPrice !== null &&
-    parsedMinPrice > parsedMaxPrice
-  ) {
-    return {
-      valid: false,
-      message: "minPrice cannot be greater than maxPrice.",
-    };
-  }
-
-  let parsedBedrooms = null;
-  if (bedrooms !== undefined && bedrooms !== "") {
-    if (String(bedrooms).trim() === "4+") {
-      parsedBedrooms = "4+";
-    } else {
-      const numericBedrooms = Number(bedrooms);
-      if (!Number.isInteger(numericBedrooms) || numericBedrooms < 0) {
-        return {
-          valid: false,
-          message: "bedrooms must be a non-negative integer or '4+'.",
-        };
-      }
-      parsedBedrooms = numericBedrooms;
-    }
-  }
 
   const normalizedSort = String(sort || "newest").trim().toLowerCase();
   if (!ALLOWED_SORTS.has(normalizedSort)) {
@@ -116,12 +36,6 @@ const parsePropertyQuery = (query) => {
     valid: true,
     filters: {
       search: String(search || ""),
-      city: String(city || ""),
-      type: String(type || ""),
-      listingType: String(listingType || ""),
-      minPrice: parsedMinPrice,
-      maxPrice: parsedMaxPrice,
-      bedrooms: parsedBedrooms,
       sort: normalizedSort,
       page: parsedPage,
       limit: parsedLimit,
