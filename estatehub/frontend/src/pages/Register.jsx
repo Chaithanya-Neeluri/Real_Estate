@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Building2, Eye, EyeOff, Home, Loader2, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ToastNotification from "../components/ToastNotification";
+import AuthLayout from "../components/AuthLayout";
 
 function Register({ defaultRole = "buyer" }) {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ function Register({ defaultRole = "buyer" }) {
     if (signedInRole === "owner") {
       return "/owner/dashboard";
     }
-    return fromPath && !fromPath.startsWith("/owner") ? fromPath : "/";
+    return fromPath && !fromPath.startsWith("/owner") ? fromPath : "/explore";
   };
 
   if (!authLoading && user) {
@@ -99,20 +100,20 @@ function Register({ defaultRole = "buyer" }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center px-4 py-10">
+    <AuthLayout>
       <ToastNotification
         type={toast.type}
         message={toast.message}
         onClose={() => setToast({ type: "", message: "" })}
       />
 
-      <div className="w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+      <div className="w-full">
         <div className="flex items-center gap-3 mb-6">
-          <Link to="/" className="p-2.5 rounded-lg bg-[#172554] text-white">
+          <Link to="/" className="p-2.5 rounded-lg bg-[#183f32] text-white">
             <Building2 className="w-6 h-6" />
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-[#172554]">EstateHub</h1>
+            <h1 className="text-xl font-bold text-[#183f32]">EstateHub</h1>
             <p className="text-sm text-slate-500">
               {role === "buyer"
                 ? "Create a Buyer / Tenant Account"
@@ -130,7 +131,7 @@ function Register({ defaultRole = "buyer" }) {
               onClick={() => setRole("buyer")}
               className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 role === "buyer"
-                  ? "bg-[#172554] text-white shadow-xs"
+                  ? "bg-[#183f32] text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -164,7 +165,7 @@ function Register({ defaultRole = "buyer" }) {
               value={formData.name}
               onChange={handleChange}
               placeholder="Rahul Kumar"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#37805d] focus:border-transparent"
             />
             {errors.name && <p className="text-xs text-[#DC2626] mt-1">{errors.name}</p>}
           </div>
@@ -180,7 +181,7 @@ function Register({ defaultRole = "buyer" }) {
               value={formData.email}
               onChange={handleChange}
               placeholder="you@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#37805d] focus:border-transparent"
             />
             {errors.email && <p className="text-xs text-[#DC2626] mt-1">{errors.email}</p>}
           </div>
@@ -196,7 +197,7 @@ function Register({ defaultRole = "buyer" }) {
               value={formData.phone}
               onChange={handleChange}
               placeholder="9876543210"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#37805d] focus:border-transparent"
             />
             {errors.phone && <p className="text-xs text-[#DC2626] mt-1">{errors.phone}</p>}
           </div>
@@ -213,7 +214,7 @@ function Register({ defaultRole = "buyer" }) {
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="Minimum 6 characters"
-                className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent"
+                className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#37805d] focus:border-transparent"
               />
               <button
                 type="button"
@@ -241,7 +242,7 @@ function Register({ defaultRole = "buyer" }) {
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Re-enter your password"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#37805d] focus:border-transparent"
             />
             {errors.confirmPassword && (
               <p className="text-xs text-[#DC2626] mt-1">{errors.confirmPassword}</p>
@@ -251,7 +252,7 @@ function Register({ defaultRole = "buyer" }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#172554] text-white text-sm font-semibold hover:bg-[#1e3a8a] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#183f32] text-white text-sm font-semibold hover:bg-[#245b45] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
             {submitting
@@ -265,13 +266,13 @@ function Register({ defaultRole = "buyer" }) {
           <Link
             to={role === "owner" ? "/owner/login" : "/login"}
             state={location.state}
-            className="text-[#2563EB] font-medium hover:underline"
+            className="text-[#287653] font-medium hover:underline"
           >
             Sign in
           </Link>
         </p>
       </div>
-    </div>
+    </AuthLayout>
   );
 }
 

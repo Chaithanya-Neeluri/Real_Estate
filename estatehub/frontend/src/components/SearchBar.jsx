@@ -9,7 +9,7 @@ function SearchBar({ value, onChange, placeholder = "Search..." }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-10 pr-9 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent"
+        className="w-full pl-10 pr-9 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#37805d] focus:border-transparent"
       />
       {value && (
         <button

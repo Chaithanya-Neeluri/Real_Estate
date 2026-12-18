@@ -3,11 +3,11 @@ import BuyerNavbar from "./BuyerNavbar";
 
 function BuyerLayout() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen bg-[#f1f4f8] flex flex-col">
       <BuyerNavbar />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="flex-1 w-full">
         <Outlet />
-      </main>
+      </div>
     </div>
   );
 }

@@ -75,7 +75,7 @@ function BuyerInspections() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto my-6 max-w-7xl space-y-6 rounded-2xl bg-[#e7edf7] p-4 sm:p-6 lg:px-8">
       <ToastNotification
         type={toast.type}
         message={toast.message}
@@ -83,7 +83,7 @@ function BuyerInspections() {
       />
 
       <div>
-        <h1 className="text-xl font-bold text-[#172554]">
+        <h1 className="text-xl font-bold text-[#183f32]">
           My Inspection Requests
         </h1>
         <p className="text-sm text-slate-500">
@@ -97,7 +97,7 @@ function BuyerInspections() {
           title="No inspection requests yet"
           description="Open a property and select I'm Interested to request a visit."
           actionLabel="Browse Properties"
-          actionTo="/"
+          actionTo="/explore"
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

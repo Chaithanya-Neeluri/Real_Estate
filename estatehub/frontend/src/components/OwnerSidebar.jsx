@@ -38,28 +38,28 @@ function OwnerSidebar({ isOpen, onClose, onLogout }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#172554] text-white flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-60 bg-white text-slate-700 border-r border-slate-200 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand header */}
-        <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-[#2563EB]">
+            <div className="p-1.5 rounded-lg bg-[#183f32]">
               <Building2 className="w-5 h-5 text-white" />
             </div>
             <div>
-              <span className="font-bold text-lg tracking-tight block leading-none">
+              <span className="font-bold text-lg tracking-tight block leading-none text-[#183f32]">
                 EstateHub
               </span>
-              <span className="text-[11px] text-blue-200">Owner Portal</span>
+              <span className="text-[11px] text-slate-500">Owner Portal</span>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="lg:hidden text-blue-200 hover:text-white"
+            className="lg:hidden text-slate-400 hover:text-slate-800"
             aria-label="Close sidebar"
           >
             <X className="w-5 h-5" />
@@ -79,8 +79,8 @@ function OwnerSidebar({ isOpen, onClose, onLogout }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#2563EB] text-white"
-                      : "text-blue-100 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#eaf4ed] text-[#183f32]"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-[#183f32]"
                   }`
                 }
               >
@@ -92,11 +92,11 @@ function OwnerSidebar({ isOpen, onClose, onLogout }) {
         </nav>
 
         {/* Logout button */}
-        <div className="p-3 border-t border-white/10">
+        <div className="p-3 border-t border-slate-100">
           <button
             type="button"
             onClick={onLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-[#b9423d] cursor-pointer"
           >
             <LogOut className="w-4 h-4 shrink-0" />
             <span>Logout</span>

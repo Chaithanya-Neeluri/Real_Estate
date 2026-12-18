@@ -59,7 +59,7 @@ function BuyerWishlist() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
       <ToastNotification
         type={toast.type}
         message={toast.message}
@@ -79,7 +79,7 @@ function BuyerWishlist() {
           title="Your wishlist is empty"
           description="Save properties from the marketplace to view them here."
           actionLabel="Browse Properties"
-          actionTo="/"
+          actionTo="/explore"
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

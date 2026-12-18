@@ -16,7 +16,12 @@ function OwnerNavbar({ pageTitle, owner, onMenuClick }) {
         >
           <Menu className="w-5 h-5" />
         </button>
-        <h1 className="text-lg sm:text-xl font-semibold text-[#172554]">{pageTitle}</h1>
+        <div>
+          <p className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:block">
+            Owner workspace / {pageTitle}
+          </p>
+          <h1 className="text-base sm:text-lg font-semibold text-[#183f32]">{pageTitle}</h1>
+        </div>
       </div>
 
       <div className="flex items-center gap-3">
@@ -68,7 +73,7 @@ function OwnerNavbar({ pageTitle, owner, onMenuClick }) {
           to="/owner/profile"
           className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50"
         >
-          <div className="w-7 h-7 rounded-full bg-[#172554] text-white flex items-center justify-center text-xs font-semibold">
+          <div className="w-7 h-7 rounded-full bg-[#183f32] text-white flex items-center justify-center text-xs font-semibold">
             {owner?.name ? owner.name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
           </div>
           <span className="hidden sm:inline text-sm font-medium text-slate-700">

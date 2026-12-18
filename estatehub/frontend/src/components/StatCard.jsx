@@ -1,10 +1,10 @@
 function StatCard({ title, value, icon: Icon, color = "primary" }) {
   const colorStyles = {
-    primary: "bg-slate-100 text-[#172554]",
-    blue: "bg-blue-50 text-[#2563EB]",
-    success: "bg-green-50 text-[#16A34A]",
-    warning: "bg-amber-50 text-[#F59E0B]",
-    error: "bg-red-50 text-[#DC2626]",
+    primary: "bg-[#eaf4ed] text-[#183f32]",
+    blue: "bg-[#edf4f0] text-[#37805d]",
+    success: "bg-green-50 text-[#25825b]",
+    warning: "bg-amber-50 text-[#d99a31]",
+    error: "bg-red-50 text-[#c94f4a]",
   };
 
   return (

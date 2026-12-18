@@ -100,19 +100,22 @@ function OwnerDashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome header & quick action */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#172554]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a6c5af]">
+            Owner workspace
+          </p>
+          <h2 className="mt-1 text-xl font-bold text-white">
             Welcome back, {owner?.name || "Owner"}
           </h2>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-slate-400 mt-1">
             Monitor your property listings, approval status, and customer enquiries.
           </p>
         </div>
 
         <Link
           to="/owner/properties/add"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5b41] text-white text-sm font-semibold hover:bg-[#287653] shrink-0"
         >
           <Plus className="w-4 h-4" />
           Add Property
@@ -158,12 +161,12 @@ function OwnerDashboard() {
         {/* Recent Properties */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-[#172554]">
+            <h3 className="text-base font-semibold text-white">
               Recent Property Listings
             </h3>
             <Link
               to="/owner/properties"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#2563EB] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#9cc8a9] hover:underline"
             >
               View all <ArrowRight className="w-4 h-4" />
             </Link>
@@ -209,12 +212,12 @@ function OwnerDashboard() {
         {/* Recent Enquiries */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-[#172554]">
+            <h3 className="text-base font-semibold text-white">
               Recent Customer Enquiries
             </h3>
             <Link
               to="/owner/enquiries"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#2563EB] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#9cc8a9] hover:underline"
             >
               View all <ArrowRight className="w-4 h-4" />
             </Link>

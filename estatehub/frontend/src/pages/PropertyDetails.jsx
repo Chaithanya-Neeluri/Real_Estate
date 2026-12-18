@@ -233,7 +233,7 @@ function PropertyDetails() {
         title="Property Unavailable"
         description={error || "This property may have been sold, rented, or removed."}
         actionLabel="Browse Available Properties"
-        actionTo="/"
+        actionTo="/explore"
       />
     );
   }
@@ -247,7 +247,7 @@ function PropertyDetails() {
   const showRooms = property.type !== "Plot";
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto my-6 max-w-7xl space-y-6 rounded-2xl bg-[#e7edf7] p-4 sm:p-6 lg:px-8">
       <ToastNotification
         type={toast.type}
         message={toast.message}
@@ -257,8 +257,8 @@ function PropertyDetails() {
       {/* Back Link */}
       <div>
         <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#172554]"
+          to="/explore"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#183f32]"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Properties
@@ -269,7 +269,7 @@ function PropertyDetails() {
         {/* Left: Gallery & Description */}
         <div className="lg:col-span-2 space-y-6">
           {/* Image Gallery */}
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="relative h-72 sm:h-96 bg-slate-100">
               <img
                 src={activeImage || property.imageUrl}
@@ -281,14 +281,14 @@ function PropertyDetails() {
                 }}
               />
               <div className="absolute top-4 left-4 flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#172554] text-white">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#183f32] text-white">
                   {property.type}
                 </span>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-semibold ${
                     listingType === "Rent"
-                      ? "bg-[#2563EB] text-white"
-                      : "bg-[#16A34A] text-white"
+                      ? "bg-[#37805d] text-white"
+                      : "bg-[#25825b] text-white"
                   }`}
                 >
                   For {listingType}
@@ -305,7 +305,7 @@ function PropertyDetails() {
                     onClick={() => setActiveImage(imgUrl)}
                     className={`w-20 h-16 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
                       activeImage === imgUrl
-                        ? "border-[#2563EB]"
+                        ? "border-[#37805d]"
                         : "border-transparent opacity-75 hover:opacity-100"
                     }`}
                   >
@@ -321,7 +321,7 @@ function PropertyDetails() {
           </div>
 
           {/* Core Specs & Description */}
-          <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-6 shadow-sm">
             <div>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -338,7 +338,7 @@ function PropertyDetails() {
                   </p>
                 </div>
 
-                <p className="text-2xl font-bold text-[#172554]">
+                <p className="text-2xl font-bold text-[#183f32]">
                   {formatPrice(property.price, listingType)}
                 </p>
               </div>
@@ -349,7 +349,7 @@ function PropertyDetails() {
               <div>
                 <p className="text-xs text-slate-500">Area</p>
                 <p className="text-sm font-semibold text-slate-900 flex items-center gap-1.5 mt-0.5">
-                  <Maximize2 className="w-4 h-4 text-[#2563EB]" />
+                  <Maximize2 className="w-4 h-4 text-[#37805d]" />
                   {property.area} sq ft
                 </p>
               </div>
@@ -359,14 +359,14 @@ function PropertyDetails() {
                   <div>
                     <p className="text-xs text-slate-500">Bedrooms</p>
                     <p className="text-sm font-semibold text-slate-900 flex items-center gap-1.5 mt-0.5">
-                      <BedDouble className="w-4 h-4 text-[#2563EB]" />
+                      <BedDouble className="w-4 h-4 text-[#37805d]" />
                       {property.bedrooms}
                     </p>
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Bathrooms</p>
                     <p className="text-sm font-semibold text-slate-900 flex items-center gap-1.5 mt-0.5">
-                      <Bath className="w-4 h-4 text-[#2563EB]" />
+                      <Bath className="w-4 h-4 text-[#37805d]" />
                       {property.bathrooms}
                     </p>
                   </div>
@@ -401,7 +401,7 @@ function PropertyDetails() {
                   {property.amenities.map((amenity) => (
                     <span
                       key={amenity}
-                      className="px-3 py-1.5 rounded-lg bg-blue-50 text-[#172554] text-xs font-medium border border-blue-100"
+                      className="px-3 py-1.5 rounded-lg bg-[#edf4f0] text-[#285c43] text-xs font-medium border border-[#d6e5da]"
                     >
                       {amenity}
                     </span>
@@ -418,7 +418,7 @@ function PropertyDetails() {
 
         {/* Right: Actions & Seller Card */}
         <div className="space-y-4">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4 sticky top-24">
+          <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4 sticky top-24 shadow-sm">
             <h2 className="text-base font-semibold text-[#172554]">
               Interested in this property?
             </h2>
@@ -429,7 +429,7 @@ function PropertyDetails() {
             <button
               type="button"
               onClick={handleOpenInterested}
-              className="w-full py-3 px-4 rounded-lg bg-[#172554] text-white text-sm font-semibold hover:bg-[#1e3a8a] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 px-4 rounded-lg bg-[#183f32] text-white text-sm font-semibold hover:bg-[#245b45] flex items-center justify-center gap-2 cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               I&apos;m Interested

@@ -55,7 +55,7 @@ function BuyerProfile() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6 px-4 py-6 sm:px-0">
       <ToastNotification
         type={toast.type}
         message={toast.message}

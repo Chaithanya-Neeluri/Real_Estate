@@ -18,7 +18,7 @@ function ProtectedRoute({ allowedRole = "owner" }) {
   }
 
   if (user.role !== allowedRole) {
-    const fallback = user.role === "owner" ? "/owner/dashboard" : "/";
+    const fallback = user.role === "owner" ? "/owner/dashboard" : "/explore";
     return <Navigate to={fallback} replace />;
   }
 

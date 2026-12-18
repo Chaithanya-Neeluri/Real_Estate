@@ -153,7 +153,7 @@ function BuyerDashboard() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
       <ToastNotification
         type={toast.type}
         message={toast.message}
@@ -161,10 +161,10 @@ function BuyerDashboard() {
       />
 
       {/* Search and sort */}
-      <div className="bg-white border border-slate-200 p-4 space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#172554]">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#183f32]">
               Explore Verified Properties
             </h1>
             <p className="text-sm text-slate-500">
@@ -191,7 +191,7 @@ function BuyerDashboard() {
               value={currentSort}
               onChange={(e) => updateQueryParam("sort", e.target.value)}
               aria-label="Sort properties"
-              className="px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#37805d]"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -266,7 +266,7 @@ function BuyerDashboard() {
         <section className="pt-4 space-y-3">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#2563EB]" />
-            <h2 className="text-base font-semibold text-[#172554]">
+            <h2 className="text-base font-semibold text-[#183f32]">
               Recently Viewed Properties
             </h2>
           </div>

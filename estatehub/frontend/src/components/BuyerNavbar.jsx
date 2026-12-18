@@ -30,8 +30,8 @@ function BuyerNavbar() {
   const navLinkClass = ({ isActive }) =>
     `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
       isActive
-        ? "bg-blue-50 text-[#172554]"
-        : "text-slate-600 hover:text-[#172554] hover:bg-slate-100"
+        ? "bg-[#eaf4ed] text-[#183f32]"
+        : "text-slate-600 hover:text-[#183f32] hover:bg-slate-100"
     }`;
 
   return (
@@ -39,11 +39,11 @@ function BuyerNavbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="p-2 rounded-lg bg-[#172554] text-white">
+          <div className="p-2 rounded-lg bg-[#183f32] text-white">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-lg font-bold text-[#172554] leading-none block">
+            <span className="text-lg font-bold text-[#183f32] leading-none block">
               EstateHub
             </span>
             <span className="text-[11px] text-slate-500">Property Marketplace</span>
@@ -52,7 +52,7 @@ function BuyerNavbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1">
-          <NavLink to="/" end className={navLinkClass}>
+          <NavLink to="/explore" className={navLinkClass}>
             <Search className="w-4 h-4" />
             Explore
           </NavLink>
@@ -61,7 +61,7 @@ function BuyerNavbar() {
             <Heart className="w-4 h-4" />
             <span>Wishlist</span>
             {buyer && wishlistCount > 0 && (
-              <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2563EB] text-white">
+              <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#37805d] text-white">
                 {wishlistCount}
               </span>
             )}
@@ -85,7 +85,7 @@ function BuyerNavbar() {
               </Link>
               <Link
                 to="/register"
-                className="px-4 py-2 rounded-lg bg-[#172554] text-white text-sm font-semibold hover:bg-[#1e3a8a]"
+                className="px-4 py-2 rounded-lg bg-[#183f32] text-white text-sm font-semibold hover:bg-[#245b45]"
               >
                 Register
               </Link>
@@ -94,7 +94,7 @@ function BuyerNavbar() {
             <div className="flex items-center gap-2">
               <Link
                 to="/owner/dashboard"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-blue-700"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1d5b41] text-white text-xs font-semibold hover:bg-[#287653]"
               >
                 <LayoutDashboard className="w-4 h-4" />
                 Owner Portal
@@ -114,7 +114,7 @@ function BuyerNavbar() {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer"
               >
-                <div className="w-7 h-7 rounded-full bg-[#172554] text-white flex items-center justify-center text-xs font-semibold">
+                <div className="w-7 h-7 rounded-full bg-[#183f32] text-white flex items-center justify-center text-xs font-semibold">
                   {buyer?.name ? buyer.name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
                 </div>
                 <span className="text-sm font-medium text-slate-700 max-w-32 truncate">
@@ -185,8 +185,7 @@ function BuyerNavbar() {
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
           <NavLink
-            to="/"
-            end
+            to="/explore"
             onClick={() => setMobileOpen(false)}
             className={navLinkClass}
           >
@@ -223,7 +222,7 @@ function BuyerNavbar() {
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center py-2 rounded-lg bg-[#172554] text-white text-sm font-semibold"
+                  className="flex-1 text-center py-2 rounded-lg bg-[#183f32] text-white text-sm font-semibold"
                 >
                   Register
                 </Link>
@@ -232,7 +231,7 @@ function BuyerNavbar() {
               <Link
                 to="/owner/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className="w-full text-center py-2 rounded-lg bg-[#2563EB] text-white text-sm font-semibold"
+                className="w-full text-center py-2 rounded-lg bg-[#1d5b41] text-white text-sm font-semibold"
               >
                 Go to Owner Portal
               </Link>

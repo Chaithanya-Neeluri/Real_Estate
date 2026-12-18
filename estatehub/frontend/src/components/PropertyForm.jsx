@@ -168,7 +168,7 @@ function PropertyForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       {/* Important notice when editing an approved property */}
       {isEdit && initialData?.approvalStatus === "approved" && (
         <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
@@ -181,9 +181,11 @@ function PropertyForm({
         </div>
       )}
 
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,0.8fr)]">
+        <div className="space-y-5">
       {/* Basic Information */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-        <h3 className="text-base font-semibold text-[#172554]">Basic Information</h3>
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm">
+        <h3 className="text-base font-semibold text-[#183f32]">Listing Information</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
@@ -262,8 +264,8 @@ function PropertyForm({
       </div>
 
       {/* Location Details */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-        <h3 className="text-base font-semibold text-[#172554]">Location Details</h3>
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm">
+        <h3 className="text-base font-semibold text-[#183f32]">Location</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
@@ -350,8 +352,8 @@ function PropertyForm({
       </div>
 
       {/* Property Information */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-        <h3 className="text-base font-semibold text-[#172554]">Property Information</h3>
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm">
+        <h3 className="text-base font-semibold text-[#183f32]">Price and Specifications</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
@@ -450,8 +452,12 @@ function PropertyForm({
       </div>
 
       {/* Property Image */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-        <h3 className="text-base font-semibold text-[#172554]">Property Image</h3>
+        </div>
+        <aside className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm lg:sticky lg:top-24">
+        <h3 className="text-base font-semibold text-[#183f32]">Property Photo</h3>
+        <p className="text-xs text-slate-500">
+          Add a clear cover image. It will appear on the marketplace listing.
+        </p>
 
         <div>
           <label htmlFor="imageUrl" className="block text-sm font-medium text-slate-700 mb-1">
@@ -495,17 +501,17 @@ function PropertyForm({
         </div>
 
         {/* Live Image Preview */}
-        <div className="border border-dashed border-slate-300 rounded-lg p-4 bg-slate-50">
+        <div className="border border-dashed border-slate-300 rounded-xl p-3 bg-slate-50">
           <p className="text-xs font-medium text-slate-500 mb-2">Image Preview</p>
           {formData.imageUrl.trim() && !imageError ? (
             <img
               src={formData.imageUrl.trim()}
               alt="Property preview"
               onError={() => setImageError(true)}
-              className="h-52 w-full max-w-md object-cover rounded-lg border border-slate-200"
+              className="h-48 w-full object-cover rounded-lg border border-slate-200"
             />
           ) : (
-            <div className="h-40 w-full max-w-md rounded-lg bg-white border border-slate-200 flex flex-col items-center justify-center text-slate-400 text-xs gap-2">
+            <div className="h-40 w-full rounded-lg bg-white border border-slate-200 flex flex-col items-center justify-center text-slate-400 text-xs gap-2">
               <ImageIcon className="w-6 h-6" />
               <span>
                 {imageError
@@ -515,6 +521,7 @@ function PropertyForm({
             </div>
           )}
         </div>
+        </aside>
       </div>
 
       {/* Submit & Cancel */}
@@ -528,7 +535,7 @@ function PropertyForm({
         <button
           type="submit"
           disabled={submitting}
-          className="px-5 py-2.5 rounded-lg bg-[#172554] text-white text-sm font-semibold hover:bg-[#1e3a8a] disabled:opacity-60 inline-flex items-center gap-2 cursor-pointer"
+          className="px-5 py-2.5 rounded-lg bg-[#183f32] text-white text-sm font-semibold hover:bg-[#245b45] disabled:opacity-60 inline-flex items-center gap-2 cursor-pointer"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {submitting

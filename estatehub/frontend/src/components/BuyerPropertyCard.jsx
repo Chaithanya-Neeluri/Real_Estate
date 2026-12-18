@@ -21,7 +21,7 @@ function BuyerPropertyCard({
   const listingType = property.listingType || "Sale";
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col">
       {/* Cover Image */}
       <div className="relative h-48 bg-slate-100">
         <Link to={`/properties/${property.id}`} className="block w-full h-full">
@@ -36,14 +36,14 @@ function BuyerPropertyCard({
         </Link>
 
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#172554] text-white">
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#183f32] text-white">
             {property.type}
           </span>
           <span
             className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
               listingType === "Rent"
-                ? "bg-[#2563EB] text-white"
-                : "bg-[#16A34A] text-white"
+                ? "bg-[#37805d] text-white"
+                : "bg-[#25825b] text-white"
             }`}
           >
             For {listingType}
@@ -83,7 +83,7 @@ function BuyerPropertyCard({
           </span>
         </p>
 
-        <p className="mt-3 text-lg font-bold text-[#172554]">
+        <p className="mt-3 text-lg font-bold text-[#183f32]">
           {formatPrice(property.price, listingType)}
         </p>
 
@@ -109,7 +109,7 @@ function BuyerPropertyCard({
         <div className="mt-4">
           <Link
             to={`/properties/${property.id}`}
-            className="w-full inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#172554] text-white text-xs font-semibold hover:bg-[#1e3a8a]"
+            className="w-full inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#183f32] text-white text-xs font-semibold hover:bg-[#245b45]"
           >
             View Details
           </Link>

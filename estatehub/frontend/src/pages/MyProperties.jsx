@@ -9,13 +9,15 @@ import {
   Bath,
   Maximize2,
   AlertCircle,
+  Eye,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import {
   getMyPropertiesApi,
   deletePropertyApi,
 } from "../services/propertyService";
 import SearchBar from "../components/SearchBar";
-import PropertyCard from "../components/PropertyCard";
 import StatusBadge from "../components/StatusBadge";
 import ConfirmDialog from "../components/ConfirmDialog";
 import LoadingSpinner from "../components/LoadingSpinner";
@@ -118,17 +120,17 @@ function MyProperties() {
       {/* Page Header & Add Action */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-[#172554]">
+          <h2 className="text-lg font-semibold text-white">
             Submitted Properties ({properties.length})
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-400">
             Manage your listings and track administrator approval status.
           </p>
         </div>
 
         <Link
           to="/owner/properties/add"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5b41] text-white text-sm font-semibold hover:bg-[#287653] shrink-0"
         >
           <Plus className="w-4 h-4" />
           Add Property
@@ -179,15 +181,85 @@ function MyProperties() {
           }}
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {filteredProperties.map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-              onView={setSelectedProperty}
-              onDelete={setPropertyToDelete}
-            />
-          ))}
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left">
+              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="px-4 py-3">Property</th>
+                  <th className="px-4 py-3">Price</th>
+                  <th className="px-4 py-3">Approval status</th>
+                  <th className="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {filteredProperties.map((property) => (
+                  <tr key={property.id} className="hover:bg-[#f7faf7]">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={property.imageUrl || "https://placehold.co/96x72?text=Home"}
+                          alt=""
+                          className="h-12 w-16 shrink-0 rounded-lg bg-slate-100 object-cover"
+                          onError={(event) => {
+                            event.currentTarget.src =
+                              "https://placehold.co/96x72?text=Home";
+                          }}
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-slate-900">
+                            {property.title}
+                          </p>
+                          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-slate-500">
+                            <MapPin className="h-3 w-3 shrink-0" />
+                            {property.city}, {property.state}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-700">
+                      {formatPrice(property.price)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={property.approvalStatus} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProperty(property)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View
+                        </button>
+                        <Link
+                          to={`/owner/properties/edit/${property.id}`}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                          Edit
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setPropertyToDelete(property)}
+                          aria-label={`Delete ${property.title}`}
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-100 px-2.5 py-1.5 text-xs font-medium text-[#c94f4a] hover:bg-red-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">
+            Showing {filteredProperties.length}{" "}
+            {filteredProperties.length === 1 ? "property" : "properties"}
+          </p>
         </div>
       )}
 

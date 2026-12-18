@@ -108,10 +108,10 @@ function MyEnquiries() {
 
       {/* Page Header */}
       <div>
-        <h2 className="text-lg font-semibold text-[#172554]">
+        <h2 className="text-lg font-semibold text-white">
           Customer Enquiries ({enquiries.length})
         </h2>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           View enquiries for your properties, contact customers, and update follow-up status.
         </p>
       </div>
@@ -216,7 +216,7 @@ function MyEnquiries() {
                         <div className="inline-flex items-center gap-2">
                           <a
                             href={`tel:${enquiry.phone}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#16A34A] text-white text-xs font-medium hover:bg-green-700"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1d5b41] text-white text-xs font-medium hover:bg-[#287653]"
                           >
                             <Phone className="w-3.5 h-3.5" />
                             Call
@@ -264,7 +264,7 @@ function MyEnquiries() {
                 <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
                   <a
                     href={`tel:${enquiry.phone}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#16A34A] text-white text-xs font-medium"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#1d5b41] text-white text-xs font-medium"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     Call
@@ -379,7 +379,7 @@ function MyEnquiries() {
 
                 <a
                   href={`tel:${selectedEnquiry.phone}`}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#16A34A] text-white text-xs font-semibold hover:bg-green-700"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1d5b41] text-white text-xs font-semibold hover:bg-[#287653]"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   Contact Customer

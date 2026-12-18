@@ -5,6 +5,7 @@ import BuyerLayout from "./components/BuyerLayout";
 import OwnerLayout from "./components/OwnerLayout";
 import OwnerRegister from "./pages/OwnerRegister";
 import OwnerLogin from "./pages/OwnerLogin";
+import HomePage from "./pages/HomePage";
 import OwnerDashboard from "./pages/OwnerDashboard";
 import MyProperties from "./pages/MyProperties";
 import AddProperty from "./pages/AddProperty";
@@ -28,7 +29,8 @@ function App() {
         <Routes>
           {/* Public buyer routes */}
           <Route element={<BuyerLayout />}>
-            <Route path="/" element={<BuyerDashboard />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/explore" element={<BuyerDashboard />} />
             <Route path="/properties/:id" element={<PropertyDetails />} />
 
             {/* Protected buyer routes */}
