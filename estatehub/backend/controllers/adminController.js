@@ -1,3 +1,4 @@
+// Handle administrator login, property moderation, and property-report management.
 const { admin, db } = require("../config/firebase");
 const { createAdminToken } = require("../middleware/adminMiddleware");
 

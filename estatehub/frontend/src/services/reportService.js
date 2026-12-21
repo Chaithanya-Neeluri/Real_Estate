@@ -1,3 +1,4 @@
+// Wraps the backend request for submitting a report about a property.
 import api from "./api";
 
 export const submitPropertyReportApi = async (payload) => {

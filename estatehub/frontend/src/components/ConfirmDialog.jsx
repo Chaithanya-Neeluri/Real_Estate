@@ -1,3 +1,4 @@
+// Presents a reusable confirmation modal with pending and cancel controls.
 import { AlertTriangle, Loader2 } from "lucide-react";
 
 function ConfirmDialog({

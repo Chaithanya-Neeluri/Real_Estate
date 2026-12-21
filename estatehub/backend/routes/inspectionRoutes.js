@@ -1,3 +1,4 @@
+// Map buyer-protected endpoints for requesting, listing, and cancelling inspections.
 const express = require("express");
 const router = express.Router();
 

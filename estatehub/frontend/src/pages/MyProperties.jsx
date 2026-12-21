@@ -1,3 +1,4 @@
+// Loads and filters an owner's listings and coordinates their deletion.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {

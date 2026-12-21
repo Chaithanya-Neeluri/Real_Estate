@@ -1,3 +1,4 @@
+// Map the authenticated buyer endpoint for submitting a property report.
 const express = require("express");
 const router = express.Router();
 

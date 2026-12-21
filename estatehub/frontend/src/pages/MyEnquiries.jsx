@@ -1,3 +1,4 @@
+// Lists enquiries submitted about an owner's properties and updates their contact status.
 import { useEffect, useState } from "react";
 import {
   MessageSquare,

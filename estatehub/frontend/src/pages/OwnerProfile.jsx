@@ -1,3 +1,4 @@
+// Loads and saves owner account details and provides account sign-out.
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { User, Mail, Phone, ShieldCheck, LogOut, Loader2, Save } from "lucide-react";

@@ -1,3 +1,4 @@
+// Add, list, and remove properties saved by the authenticated buyer.
 const { admin, db } = require("../config/firebase");
 const propertyService = require("../services/propertyService");
 

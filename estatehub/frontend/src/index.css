@@ -1,3 +1,4 @@
+/* Provides the frontend-wide Tailwind theme, typography, colors, and focus styles. */
 @import "tailwindcss";
 
 @theme {

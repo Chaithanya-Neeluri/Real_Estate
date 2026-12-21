@@ -1,3 +1,4 @@
+// Wraps owner dashboard-statistics and profile-update requests to the backend.
 import api from "./api";
 
 // Fetch owner dashboard statistics, recent properties, and recent enquiries

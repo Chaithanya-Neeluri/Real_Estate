@@ -1,12 +1,16 @@
+// Shares role-aware Firebase authentication, backend profiles, and buyer wishlist state across the app.
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
+  GoogleAuthProvider,
   onAuthStateChanged,
+  signInWithPopup,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
 import { auth } from "../config/firebase";
 import {
   getCurrentUserApi,
+  registerGoogleUserApi,
   registerUserApi,
 } from "../services/authService";
 import {
@@ -22,6 +26,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
   const [wishlistIds, setWishlistIds] = useState([]);
+  // Explicit auth flows sync the profile themselves, so ignore observer events they trigger.
   const isAuthenticatingRef = useRef(false);
 
   const loadWishlistForBuyer = async (profile) => {
@@ -138,6 +143,41 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const signInWithGoogle = async (role = "buyer") => {
+    setAuthError("");
+    isAuthenticatingRef.current = true;
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      await signInWithPopup(auth, provider);
+      // Firebase authenticates the identity; the backend creates or retrieves its app profile.
+      const profileResponse = await registerGoogleUserApi(role);
+      if (profileResponse.user?.role !== role) {
+        const actualLabel =
+          profileResponse.user?.role === "owner" ? "Owner" : "Buyer";
+        throw new Error(
+          `This account is registered as a ${actualLabel}. Select ${actualLabel} to continue.`
+        );
+      }
+
+      const verifiedUser = await syncUserProfile(role);
+      if (!verifiedUser) {
+        throw new Error("Account verification failed.");
+      }
+      return verifiedUser;
+    } catch (error) {
+      if (auth.currentUser) {
+        await signOut(auth);
+        setUser(null);
+        setWishlistIds([]);
+      }
+      throw error;
+    } finally {
+      isAuthenticatingRef.current = false;
+      setLoading(false);
+    }
+  };
+
   const logoutUser = async () => {
     await signOut(auth);
     setUser(null);
@@ -182,6 +222,7 @@ export function AuthProvider({ children }) {
     refreshWishlist,
     registerUser,
     loginUser,
+    signInWithGoogle,
     logoutUser,
     refreshUserProfile: () => syncUserProfile(),
     // Backward-compatible aliases for existing Owner components

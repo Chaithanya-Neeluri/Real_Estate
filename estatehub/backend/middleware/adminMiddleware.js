@@ -1,3 +1,4 @@
+// Create and verify administrator tokens and protect administrator-only requests.
 const crypto = require("crypto");
 
 const ADMIN_ID = process.env.ADMIN_ID || "987654321";

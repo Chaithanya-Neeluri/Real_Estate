@@ -1,3 +1,4 @@
+// Renders an owner-managed property row with status, edit, view, and delete actions.
 import { Link } from "react-router-dom";
 import { MapPin, Maximize2, Eye, Pencil, Trash2, AlertCircle } from "lucide-react";
 import StatusBadge from "./StatusBadge";

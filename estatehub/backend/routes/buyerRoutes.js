@@ -1,3 +1,4 @@
+// Map authenticated buyer profile retrieval and update endpoints.
 const express = require("express");
 const router = express.Router();
 

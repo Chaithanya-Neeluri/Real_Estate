@@ -1,3 +1,4 @@
+// Centralize Firestore property formatting, availability checks, and listing data operations.
 const { admin, db } = require("../config/firebase");
 
 const propertiesCollection = db.collection("properties");

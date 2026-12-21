@@ -1,3 +1,4 @@
+// Initializes Firebase from frontend environment settings and exports auth and Firestore clients.
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";

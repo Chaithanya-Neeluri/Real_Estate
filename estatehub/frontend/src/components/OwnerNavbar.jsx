@@ -1,3 +1,4 @@
+// Renders the owner dashboard header with profile access and mobile menu control.
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell, Menu, User } from "lucide-react";

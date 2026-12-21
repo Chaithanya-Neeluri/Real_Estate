@@ -1,3 +1,4 @@
+// Map owner-protected endpoints for listing, viewing, and updating property enquiries.
 const express = require("express");
 const router = express.Router();
 

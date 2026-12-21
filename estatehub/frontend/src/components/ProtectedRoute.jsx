@@ -1,3 +1,4 @@
+// Guards nested routes by authentication state and role, redirecting unauthorized users.
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LoadingSpinner from "./LoadingSpinner";

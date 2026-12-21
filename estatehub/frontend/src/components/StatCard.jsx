@@ -1,3 +1,4 @@
+// Displays one labeled dashboard metric with its matching icon and accent color.
 function StatCard({ title, value, icon: Icon, color = "primary" }) {
   const colorStyles = {
     primary: "bg-[#eaf4ed] text-[#183f32]",

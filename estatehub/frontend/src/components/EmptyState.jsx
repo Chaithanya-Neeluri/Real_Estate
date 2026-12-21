@@ -1,3 +1,4 @@
+// Shows a consistent empty-result message with an optional navigation or action button.
 import { Link } from "react-router-dom";
 
 function EmptyState({ icon: Icon, title, description, actionLabel, actionTo, onAction }) {

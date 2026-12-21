@@ -8,8 +8,6 @@ Real Estate Management System (Owner Module) built with React + Vite, Tailwind C
 - `frontend/` — React.js (Vite) + Tailwind CSS owner portal
 - `firestore.rules` — Cloud Firestore security rules
 
-
-
 Firestore security rules do not grant this access to the backend: the Firebase
 Admin SDK uses Google Cloud IAM. If owner registration returns
 `PERMISSION_DENIED: Missing or insufficient permissions`, check the service

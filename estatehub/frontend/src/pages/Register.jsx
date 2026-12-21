@@ -1,9 +1,11 @@
+// Handles shared buyer or owner registration with email and Google authentication.
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Building2, Eye, EyeOff, Home, Loader2, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ToastNotification from "../components/ToastNotification";
 import AuthLayout from "../components/AuthLayout";
+import GoogleSignInButton from "../components/GoogleSignInButton";
 
 function Register({ defaultRole = "buyer" }) {
   const navigate = useNavigate();
@@ -12,6 +14,7 @@ function Register({ defaultRole = "buyer" }) {
     user,
     loading: authLoading,
     registerUser,
+    signInWithGoogle,
   } = useAuth();
 
   const [role, setRole] = useState(defaultRole);
@@ -93,6 +96,22 @@ function Register({ defaultRole = "buyer" }) {
         error.response?.data?.message ||
         error.message ||
         "Registration failed. Please try again.";
+      setToast({ type: "error", message });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setSubmitting(true);
+    try {
+      const created = await signInWithGoogle(role);
+      navigate(getDestination(created?.role || role), { replace: true });
+    } catch (error) {
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "Google sign-in failed. Please try again.";
       setToast({ type: "error", message });
     } finally {
       setSubmitting(false);
@@ -260,6 +279,17 @@ function Register({ defaultRole = "buyer" }) {
               : `Register as ${role === "buyer" ? "Buyer" : "Owner"}`}
           </button>
         </form>
+
+        <div className="my-4 flex items-center gap-3 text-xs text-slate-400">
+          <span className="h-px flex-1 bg-slate-200" />
+          or
+          <span className="h-px flex-1 bg-slate-200" />
+        </div>
+        <GoogleSignInButton
+          onClick={handleGoogleSignIn}
+          disabled={submitting}
+          loading={submitting}
+        />
 
         <p className="text-sm text-center text-slate-600 mt-6">
           Already have an account?{" "}

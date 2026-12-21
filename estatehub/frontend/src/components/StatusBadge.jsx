@@ -1,3 +1,4 @@
+// Maps a property or request status to a consistently styled label.
 function StatusBadge({ status }) {
   const normalized = (status || "").toLowerCase();
 

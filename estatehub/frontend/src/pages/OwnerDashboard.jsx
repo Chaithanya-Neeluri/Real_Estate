@@ -1,3 +1,4 @@
+// Summarizes an owner's listing and enquiry activity with links to management pages.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {

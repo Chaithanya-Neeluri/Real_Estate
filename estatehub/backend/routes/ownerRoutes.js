@@ -1,3 +1,4 @@
+// Map owner registration and protected owner profile and dashboard endpoints.
 const express = require("express");
 const router = express.Router();
 

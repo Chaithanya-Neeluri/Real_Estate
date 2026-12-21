@@ -1,3 +1,4 @@
+// Loads and filters the property catalogue, supporting search, sorting, and wishlist actions.
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {

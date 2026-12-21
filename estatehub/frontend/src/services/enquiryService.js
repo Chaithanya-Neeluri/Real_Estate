@@ -1,3 +1,4 @@
+// Wraps backend requests for retrieving enquiries and updating their statuses.
 import api from "./api";
 
 export const getMyEnquiriesApi = async () => {

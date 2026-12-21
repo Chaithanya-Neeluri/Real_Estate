@@ -1,3 +1,4 @@
+// Lists owner dashboard destinations and exposes responsive sidebar controls.
 import { NavLink } from "react-router-dom";
 import {
   Building2,

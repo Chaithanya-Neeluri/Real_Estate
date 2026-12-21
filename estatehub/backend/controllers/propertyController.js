@@ -1,3 +1,4 @@
+// Validate and handle owner requests to create, view, update, and remove property listings.
 const propertyService = require("../services/propertyService");
 
 const ALLOWED_TYPES = [

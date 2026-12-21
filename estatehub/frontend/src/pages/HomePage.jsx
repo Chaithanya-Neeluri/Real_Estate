@@ -1,3 +1,4 @@
+// Introduces the property marketplace and directs visitors to explore or create an account.
 import { ArrowRight, BadgeCheck, Building2, Search, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 

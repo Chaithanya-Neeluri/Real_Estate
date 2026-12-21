@@ -1,3 +1,4 @@
+// Wraps buyer and owner API calls for creating and managing property inspections.
 import api from "./api";
 
 // Buyer APIs

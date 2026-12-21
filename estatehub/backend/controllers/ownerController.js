@@ -1,3 +1,4 @@
+// Serve the authenticated owner's profile, dashboard data, and profile updates.
 const { admin, auth, db } = require("../config/firebase");
 
 // Convert Firestore Timestamp or Date value to an ISO string

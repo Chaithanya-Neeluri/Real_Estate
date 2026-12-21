@@ -1,3 +1,4 @@
+// Configure the Express app, register API routes, and expose its health endpoint.
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();

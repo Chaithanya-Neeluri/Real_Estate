@@ -1,3 +1,4 @@
+// Loads an existing owner listing and saves changes through the shared property form.
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getPropertyByIdApi, updatePropertyApi } from "../services/propertyService";

@@ -1,3 +1,4 @@
+// Shows an inline or full-screen loading indicator with an optional status message.
 import { Loader2 } from "lucide-react";
 
 function LoadingSpinner({ message = "Loading...", fullScreen = false }) {

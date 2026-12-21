@@ -1,3 +1,4 @@
+// Map buyer-protected endpoints for viewing and changing saved properties.
 const express = require("express");
 const router = express.Router();
 

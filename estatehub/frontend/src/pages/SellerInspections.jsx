@@ -1,3 +1,4 @@
+// Lets owners review incoming inspection requests and accept or reject them.
 import { useEffect, useState } from "react";
 import { CalendarCheck, Clock, Mail, Phone, User } from "lucide-react";
 import {

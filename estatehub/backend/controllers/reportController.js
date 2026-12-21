@@ -1,3 +1,4 @@
+// Accept buyer-submitted reports about property listings.
 const { admin, db } = require("../config/firebase");
 const propertyService = require("../services/propertyService");
 

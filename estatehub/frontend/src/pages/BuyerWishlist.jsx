@@ -1,3 +1,4 @@
+// Displays a buyer's saved properties and removes items from the wishlist.
 import { useEffect, useState } from "react";
 import { Heart, Trash2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";

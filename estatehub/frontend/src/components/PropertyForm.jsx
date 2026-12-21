@@ -1,3 +1,4 @@
+// Captures and validates property listing details and images for create or edit pages.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ImageIcon, Loader2 } from "lucide-react";

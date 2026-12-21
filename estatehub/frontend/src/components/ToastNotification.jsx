@@ -1,3 +1,4 @@
+// Shows a timed, dismissible feedback message for success, errors, or information.
 import { useEffect } from "react";
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
 

@@ -1,3 +1,4 @@
+// Submits a new owner property listing through the shared property form.
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPropertyApi } from "../services/propertyService";

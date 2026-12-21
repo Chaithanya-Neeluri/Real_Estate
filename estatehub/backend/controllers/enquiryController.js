@@ -1,3 +1,4 @@
+// Retrieve owner enquiries and update their contact status.
 const { db } = require("../config/firebase");
 
 const ALLOWED_STATUSES = ["New", "Contacted", "Closed"];

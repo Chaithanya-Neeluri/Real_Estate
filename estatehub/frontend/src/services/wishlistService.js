@@ -1,3 +1,4 @@
+// Wraps backend requests for reading and changing the signed-in buyer's wishlist.
 import api from "./api";
 
 export const getWishlistApi = async () => {

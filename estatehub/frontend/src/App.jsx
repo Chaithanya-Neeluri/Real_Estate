@@ -1,3 +1,4 @@
+// Defines the application's public, buyer, owner, and admin routes and shared layouts.
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";

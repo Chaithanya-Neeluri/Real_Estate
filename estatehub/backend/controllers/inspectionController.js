@@ -1,3 +1,4 @@
+// Manage buyer inspection bookings and owner review actions for those requests.
 const { admin, db } = require("../config/firebase");
 const propertyService = require("../services/propertyService");
 const {

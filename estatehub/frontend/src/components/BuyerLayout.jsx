@@ -1,3 +1,4 @@
+// Wraps public and buyer pages with the buyer-facing navigation shell.
 import { Outlet } from "react-router-dom";
 import BuyerNavbar from "./BuyerNavbar";
 

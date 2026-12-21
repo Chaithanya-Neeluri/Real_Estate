@@ -1,3 +1,4 @@
+// Provides a controlled text-search input with a clear action.
 import { Search, X } from "lucide-react";
 
 function SearchBar({ value, onChange, placeholder = "Search..." }) {

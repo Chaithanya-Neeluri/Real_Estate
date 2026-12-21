@@ -1,3 +1,4 @@
+// Lists a buyer's inspection requests and lets them cancel eligible requests.
 import { useEffect, useState } from "react";
 import { CalendarCheck, Clock } from "lucide-react";
 import {

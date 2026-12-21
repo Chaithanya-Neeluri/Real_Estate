@@ -1,5 +1,7 @@
+// Handles shared buyer or owner sign-in, Google authentication, and password reset.
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { sendPasswordResetEmail } from "firebase/auth";
 import {
   Building2,
   Eye,
@@ -10,8 +12,14 @@ import {
   User,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { auth } from "../config/firebase";
 import ToastNotification from "../components/ToastNotification";
 import AuthLayout from "../components/AuthLayout";
+import GoogleSignInButton from "../components/GoogleSignInButton";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASSWORD_RESET_MESSAGE =
+  "If an account exists for this email, reset instructions will be sent. Check your inbox and spam folder.";
 
 function Login({ defaultRole = "buyer" }) {
   const navigate = useNavigate();
@@ -22,6 +30,7 @@ function Login({ defaultRole = "buyer" }) {
     authError,
     setAuthError,
     loginUser,
+    signInWithGoogle,
   } = useAuth();
 
   const [role, setRole] = useState(defaultRole);
@@ -29,6 +38,7 @@ function Login({ defaultRole = "buyer" }) {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [passwordResetting, setPasswordResetting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [toast, setToast] = useState({ type: "", message: "" });
 
@@ -50,9 +60,8 @@ function Login({ defaultRole = "buyer" }) {
 
   const validateForm = () => {
     const newErrors = {};
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailRegex.test(email.trim())) {
+    if (!EMAIL_REGEX.test(email.trim())) {
       newErrors.email = "Enter a valid email address.";
     }
     if (!password) {
@@ -61,6 +70,39 @@ function Login({ defaultRole = "buyer" }) {
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
+  };
+
+  const handlePasswordReset = async () => {
+    setAuthError("");
+    setToast({ type: "", message: "" });
+    const normalizedEmail = email.trim();
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
+      setErrors((prev) => ({
+        ...prev,
+        email: "Enter a valid email address.",
+      }));
+      return;
+    }
+
+    setErrors((prev) => ({ ...prev, email: "" }));
+    setPasswordResetting(true);
+    try {
+      await sendPasswordResetEmail(auth, normalizedEmail);
+      setToast({ type: "info", message: PASSWORD_RESET_MESSAGE });
+    } catch (error) {
+      if (error?.code === "auth/user-not-found") {
+        setToast({ type: "info", message: PASSWORD_RESET_MESSAGE });
+      } else if (error?.code === "auth/too-many-requests") {
+        setToast({
+          type: "error",
+          message: "Too many password reset requests. Please try again later.",
+        });
+      } else {
+        setToast({ type: "error", message: getFriendlyAuthError(error) });
+      }
+    } finally {
+      setPasswordResetting(false);
+    }
   };
 
   const getFriendlyAuthError = (error) => {
@@ -75,8 +117,17 @@ function Login({ defaultRole = "buyer" }) {
     if (code === "auth/too-many-requests") {
       return "Too many failed attempts. Please try again later.";
     }
+    if (code === "auth/invalid-email") {
+      return "Enter a valid email address.";
+    }
     if (code === "auth/operation-not-allowed") {
-      return "Email and password sign-in is not enabled in Firebase Console.";
+      return "Email and password authentication is not enabled in Firebase Console.";
+    }
+    if (code === "auth/account-exists-with-different-credential") {
+      return "This email already uses another sign-in method. Sign in with that method first.";
+    }
+    if (code === "auth/unauthorized-domain") {
+      return "Add this website's domain to Firebase Authentication's authorized domains.";
     }
     return error?.response?.data?.message || error?.message || "Login failed.";
   };
@@ -91,6 +142,19 @@ function Login({ defaultRole = "buyer" }) {
     setAuthError("");
     try {
       const signedInUser = await loginUser(email, password, role);
+      navigate(getDestination(signedInRole(signedInUser)), { replace: true });
+    } catch (error) {
+      setToast({ type: "error", message: getFriendlyAuthError(error) });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setSubmitting(true);
+    setAuthError("");
+    try {
+      const signedInUser = await signInWithGoogle(role);
       navigate(getDestination(signedInRole(signedInUser)), { replace: true });
     } catch (error) {
       setToast({ type: "error", message: getFriendlyAuthError(error) });
@@ -184,9 +248,19 @@ function Login({ defaultRole = "buyer" }) {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
-              Password
-            </label>
+            <div className="mb-1 flex items-center justify-between">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+                Password
+              </label>
+              <button
+                type="button"
+                onClick={handlePasswordReset}
+                disabled={submitting || passwordResetting}
+                className="text-xs font-medium text-[#287653] hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {passwordResetting ? "Sending..." : "Forgot password?"}
+              </button>
+            </div>
             <div className="relative">
               <input
                 id="password"
@@ -213,7 +287,7 @@ function Login({ defaultRole = "buyer" }) {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || passwordResetting}
             className="w-full py-2.5 px-4 rounded-lg bg-[#183f32] text-white text-sm font-semibold hover:bg-[#245b45] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -222,6 +296,17 @@ function Login({ defaultRole = "buyer" }) {
               : `Sign In as ${role === "buyer" ? "Buyer" : "Owner"}`}
           </button>
         </form>
+
+        <div className="my-4 flex items-center gap-3 text-xs text-slate-400">
+          <span className="h-px flex-1 bg-slate-200" />
+          or
+          <span className="h-px flex-1 bg-slate-200" />
+        </div>
+        <GoogleSignInButton
+          onClick={handleGoogleSignIn}
+          disabled={submitting || passwordResetting}
+          loading={submitting}
+        />
 
         <p className="text-sm text-center text-slate-600 mt-6">
           New to EstateHub?{" "}

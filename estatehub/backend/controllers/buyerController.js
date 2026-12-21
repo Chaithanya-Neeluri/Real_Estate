@@ -1,3 +1,4 @@
+// Return and update the authenticated buyer's profile information.
 const { admin, auth, db } = require("../config/firebase");
 
 // GET /api/v1/buyer/profile

@@ -1,3 +1,4 @@
+// Provides admin sign-in and tools to review listings and manage property reports.
 import { useEffect, useState } from "react";
 import {
   ShieldCheck,

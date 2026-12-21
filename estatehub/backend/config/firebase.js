@@ -1,3 +1,4 @@
+// Initialize Firebase Admin and export the shared authentication and Firestore clients.
 const admin = require("firebase-admin");
 const path = require("path");
 const fs = require("fs");

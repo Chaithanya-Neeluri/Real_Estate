@@ -1,3 +1,4 @@
+// Confirm the authenticated account has a buyer profile and attach it to the request.
 const { db } = require("../config/firebase");
 
 // Ensure the authenticated user exists in Firestore and has the 'buyer' role

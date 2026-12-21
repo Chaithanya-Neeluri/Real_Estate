@@ -1,3 +1,4 @@
+// Map administrator login, property review, and report-management endpoints.
 const express = require("express");
 const router = express.Router();
 

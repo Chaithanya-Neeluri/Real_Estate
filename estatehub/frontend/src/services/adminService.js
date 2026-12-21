@@ -1,3 +1,4 @@
+// Wraps admin API calls for authentication, listing review, and report status management.
 import axios from "axios";
 
 const adminApi = axios.create({

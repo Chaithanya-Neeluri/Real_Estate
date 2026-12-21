@@ -1,3 +1,4 @@
+// Map owner-protected endpoints for reviewing and responding to inspection requests.
 const express = require("express");
 const router = express.Router();
 

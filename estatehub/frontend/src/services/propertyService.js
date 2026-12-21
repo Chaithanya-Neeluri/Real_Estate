@@ -1,3 +1,4 @@
+// Wraps owner listing requests for fetching, creating, updating, and deleting properties.
 import api from "./api";
 
 export const getMyPropertiesApi = async () => {

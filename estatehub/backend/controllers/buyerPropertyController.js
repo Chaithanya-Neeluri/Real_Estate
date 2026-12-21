@@ -1,3 +1,4 @@
+// List and retrieve approved public properties with buyer-facing search and pagination.
 const propertyService = require("../services/propertyService");
 
 const ALLOWED_SORTS = new Set(["newest", "price_asc", "price_desc"]);

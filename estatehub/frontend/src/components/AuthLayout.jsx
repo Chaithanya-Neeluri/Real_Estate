@@ -1,3 +1,4 @@
+// Frames buyer and owner sign-in forms with shared authentication-page branding.
 import { Building2, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 

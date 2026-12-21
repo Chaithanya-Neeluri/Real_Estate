@@ -1,3 +1,4 @@
+// Configures the shared backend HTTP client and adds the current Firebase ID token to requests.
 import axios from "axios";
 import { auth } from "../config/firebase";
 

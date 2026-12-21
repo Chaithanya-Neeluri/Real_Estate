@@ -1,3 +1,4 @@
+// Stores and retrieves each user's recently viewed properties in browser storage.
 const RECENTLY_VIEWED_PREFIX = "estatehub_recently_viewed";
 
 export const getRecentlyViewedKey = (userId) =>

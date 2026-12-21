@@ -1,3 +1,4 @@
+// Provide shared inspection-slot rules, date validation, and deterministic slot-lock IDs.
 const ALLOWED_SLOTS = [
   "09:00 AM - 10:00 AM",
   "10:00 AM - 11:00 AM",

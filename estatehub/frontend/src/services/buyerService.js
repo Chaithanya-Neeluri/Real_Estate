@@ -1,3 +1,4 @@
+// Wraps buyer catalogue and buyer-profile requests to the backend.
 import api from "./api";
 
 export const getBuyerPropertiesApi = async (params = {}) => {

@@ -1,3 +1,4 @@
+// Shows a property's full details and handles buyer enquiries, inspections, reports, and wishlist actions.
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {

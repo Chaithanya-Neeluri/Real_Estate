@@ -1,3 +1,4 @@
+// Arranges owner pages within the sidebar, page header, and account navigation shell.
 import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";

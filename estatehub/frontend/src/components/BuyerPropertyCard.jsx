@@ -1,3 +1,4 @@
+// Renders a property preview for buyer listings, including price and wishlist actions.
 import { Link } from "react-router-dom";
 import { Bath, BedDouble, Heart, MapPin, Maximize2 } from "lucide-react";
 
