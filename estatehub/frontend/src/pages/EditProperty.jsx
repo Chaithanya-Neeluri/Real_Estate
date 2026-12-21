@@ -83,8 +83,8 @@ function EditProperty() {
       />
 
       <div>
-        <h2 className="text-lg font-semibold text-white">Edit Property</h2>
-        <p className="text-sm text-slate-400">
+        <h2 className="text-lg font-semibold text-slate-900">Edit Property</h2>
+        <p className="text-sm text-slate-600">
           Update your property details below. Owner ID and approval status are managed by the system.
         </p>
       </div>

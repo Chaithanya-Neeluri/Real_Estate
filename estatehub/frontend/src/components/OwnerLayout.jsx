@@ -29,7 +29,7 @@ function OwnerLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111713] flex">
+    <div className="min-h-screen bg-white flex">
       <OwnerSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

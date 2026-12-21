@@ -120,10 +120,10 @@ function MyProperties() {
       {/* Page Header & Add Action */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-slate-900">
             Submitted Properties ({properties.length})
           </h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             Manage your listings and track administrator approval status.
           </p>
         </div>

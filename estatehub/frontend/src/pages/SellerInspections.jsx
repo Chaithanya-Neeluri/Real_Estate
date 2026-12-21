@@ -114,10 +114,10 @@ function SellerInspections() {
       />
 
       <div>
-        <h1 className="text-xl font-bold text-white">
+        <h1 className="text-xl font-bold text-slate-900">
           Inspection Requests
         </h1>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-slate-600">
           Review buyer requests for your property listings.
         </p>
       </div>

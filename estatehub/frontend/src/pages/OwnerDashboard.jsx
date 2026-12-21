@@ -102,13 +102,13 @@ function OwnerDashboard() {
       {/* Welcome header & quick action */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a6c5af]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52715d]">
             Owner workspace
           </p>
-          <h2 className="mt-1 text-xl font-bold text-white">
+          <h2 className="mt-1 text-xl font-bold text-[#183f32]">
             Welcome back, {owner?.name || "Owner"}
           </h2>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Monitor your property listings, approval status, and customer enquiries.
           </p>
         </div>
@@ -161,12 +161,12 @@ function OwnerDashboard() {
         {/* Recent Properties */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-slate-900">
               Recent Property Listings
             </h3>
             <Link
               to="/owner/properties"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#9cc8a9] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#285c43] hover:underline"
             >
               View all <ArrowRight className="w-4 h-4" />
             </Link>
@@ -212,12 +212,12 @@ function OwnerDashboard() {
         {/* Recent Enquiries */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-slate-900">
               Recent Customer Enquiries
             </h3>
             <Link
               to="/owner/enquiries"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#9cc8a9] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#285c43] hover:underline"
             >
               View all <ArrowRight className="w-4 h-4" />
             </Link>

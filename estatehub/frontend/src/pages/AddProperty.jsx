@@ -38,8 +38,8 @@ function AddProperty() {
       />
 
       <div>
-        <h2 className="text-lg font-semibold text-white">Submit New Property</h2>
-        <p className="text-sm text-slate-400">
+        <h2 className="text-lg font-semibold text-slate-900">Submit New Property</h2>
+        <p className="text-sm text-slate-600">
           Fill in the details below. New submissions start with a pending approval status.
         </p>
       </div>

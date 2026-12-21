@@ -108,10 +108,10 @@ function MyEnquiries() {
 
       {/* Page Header */}
       <div>
-        <h2 className="text-lg font-semibold text-white">
+        <h2 className="text-lg font-semibold text-slate-900">
           Customer Enquiries ({enquiries.length})
         </h2>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-slate-600">
           View enquiries for your properties, contact customers, and update follow-up status.
         </p>
       </div>
